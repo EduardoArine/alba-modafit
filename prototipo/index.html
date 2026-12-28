@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Alba · Moda fitness feminina (protótipo)</title>
+<title>Alba moda fitness</title>
+<meta name="claude:search" content="Protótipo navegável de loja online de moda fitness feminina da marca Alba, para aprovação. A pessoa vê a coleção com fotos, filtra por tamanho e cor, abre cada peça, usa o provador que sugere o tamanho e monta a sacola. Visual em bege e marrom com título serifado. Também: site, e-commerce, catálogo, mockup.">
 <style>
 @font-face{font-family:Marcellus;src:url(fontes/marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
-:root{--papel:#fdfcfa;--areia:#ebe1d5;--sol:#d8bf9f;--tinta:#38231a;--suave:#75604f;--linha:#dfd3c5;--cereja:#7d1a33;--titulo:Marcellus,Georgia,serif;--texto:Figtree,system-ui,sans-serif;--lado:clamp(18px,4.5vw,72px)}
+:root{color-scheme:light;--papel:#fdfcfa;--areia:#ebe1d5;--sol:#d8bf9f;--tinta:#38231a;--suave:#75604f;--linha:#dfd3c5;--cereja:#7d1a33;--titulo:Marcellus,Georgia,serif;--texto:Figtree,system-ui,sans-serif;--lado:clamp(18px,4.5vw,72px)}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--papel);color:var(--tinta);font:400 16px/1.55 var(--texto);-webkit-font-smoothing:antialiased}
@@ -142,7 +143,7 @@ nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);pa
 <p class="aviso">Pronta entrega e envio para todo o Brasil</p>
 <header>
   <nav aria-label="Categorias"></nav>
-  <a class="marca" href="#/">ALBA</a>
+  <a class="marca" href="#inicio">ALBA</a>
   <div class="acoes"><button data-prov>Meu tamanho</button><button data-sacola>Sacola (<span id="qtd">0</span>)</button></div>
 </header>
 <main></main>
@@ -221,16 +222,16 @@ const foto=p=>arte(p)+img(p.id,p.n);
 const R=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const val=p=>p.av??p.par*2;
 const preco=p=>`<p class="preco">${p.av?`<b>${R(p.av)}</b>${p.par?`<span>ou 2x de ${R(p.par)}</span>`:""}`:`<b>2x de ${R(p.par)}</b><span>${R(p.par*2)} no total</span>`}</p>`;
-const cartao=p=>`<a class="cartao" href="#/p/${p.id}"><span class="foto" style="--f:${p.f}">${foto(p)}</span><h3>${p.n}</h3>${preco(p)}<p class="tam">${p.tams.length?"Pronta entrega: "+p.tams.join(", "):"Consulte os tamanhos"}</p></a>`;
+const cartao=p=>`<a class="cartao" href="#p-${p.id}"><span class="foto" style="--f:${p.f}">${foto(p)}</span><h3>${p.n}</h3>${preco(p)}<p class="tam">${p.tams.length?"Pronta entrega: "+p.tams.join(", "):"Consulte os tamanhos"}</p></a>`;
 const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let sacola=ler("alba-sacola",[]),meu=ler("alba-tamanho",null),filtro={cat:"",g:"",t:""},tam=null,atual=null;
 const $=s=>document.querySelector(s),main=$("main"),achar=id=>P.find(p=>p.id==id);
 const raios=()=>{let r="";for(let i=0;i<=16;i++){const a=Math.PI*i/16,x=Math.cos(a),y=Math.sin(a);r+=`<line x1="${400-x*262}" y1="${400-y*262}" x2="${400-x*(i%2?318:360)}" y2="${400-y*(i%2?318:360)}"/>`}return `<svg class="sol" viewBox="0 0 800 400" aria-hidden="true"><path d="M160 400a240 240 0 0 1 480 0Z" fill="#d8bf9f"/><g stroke="#d8bf9f" stroke-width="3" stroke-linecap="round">${r}</g></svg>`};
 function inicio(){main.innerHTML=`
-<div class="capa"><div class="fala"><h1>Seu movimento.<br>Seu estilo.<br>Sua evolução.</h1><p>Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.</p><a class="botao" href="#/loja">Ver a coleção</a></div>
+<div class="capa"><div class="fala"><h1>Seu movimento.<br>Seu estilo.<br>Sua evolução.</h1><p>Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.</p><a class="botao" href="#loja">Ver a coleção</a></div>
 <div class="cena">${raios()}${arte(P[0]).replace("<svg",'<svg class="look"')}${img("capa","Modelo usando conjunto Alba")}</div></div>
-<section><div class="cab"><h2>Acabou de chegar</h2><a href="#/loja">Ver tudo</a></div><div class="grade">${P.slice(0,8).map(cartao).join("")}</div></section>
-<section><div class="cab"><h2>Escolha pela cor</h2></div><div class="cores">${[["cereja","Cereja","#7d1a33",4,"#a03a54"],["azul","Azul-marinho","#1f2d50",0,"#3a4d7c"],["terra","Tons terrosos","#6b4231",2,"#93634c"]].map(([g,n,c,i,k])=>`<a href="#/loja/cor/${g}" style="background:${c}">${arte({...P[i],c:[k,"#ffffff55"]})}${img({cereja:"frente-unica-cereja",azul:"flare-azul-marinho",terra:"conjunto-terroso"}[g],"")}<span>${n}</span></a>`).join("")}</div></section>
+<section><div class="cab"><h2>Acabou de chegar</h2><a href="#loja">Ver tudo</a></div><div class="grade">${P.slice(0,8).map(cartao).join("")}</div></section>
+<section><div class="cab"><h2>Escolha pela cor</h2></div><div class="cores">${[["cereja","Cereja","#7d1a33",4,"#a03a54"],["azul","Azul-marinho","#1f2d50",0,"#3a4d7c"],["terra","Tons terrosos","#6b4231",2,"#93634c"]].map(([g,n,c,i,k])=>`<a href="#cor-${g}" style="background:${c}">${arte({...P[i],c:[k,"#ffffff55"]})}${img({cereja:"frente-unica-cereja",azul:"flare-azul-marinho",terra:"conjunto-terroso"}[g],"")}<span>${n}</span></a>`).join("")}</div></section>
 <div class="faixa">${raios()}<h2>Compre no tamanho certo, sem sair de casa</h2><div><p>Conte sua altura, seu peso e como gosta da peça. O provador sugere o tamanho e mostra o que está disponível à pronta entrega.</p><button class="botao" data-prov>Descobrir meu tamanho</button></div></div>
 <section><div class="info"><div><h3>Pronta entrega</h3><p>As peças saem de Americana, SP, para todo o Brasil.</p></div><div><h3>Pagamento fácil</h3><p>Pix, cartão de crédito ou débito.</p></div><div><h3>Gente de verdade</h3><p>Dúvida sobre tecido ou caimento? <a class="elo" href="${WA}">Fale no WhatsApp</a></p></div></div></section>`}
 function loja(){const l=P.filter(p=>(!filtro.cat||p.cat==filtro.cat)&&(!filtro.g||p.g==filtro.g)&&(!filtro.t||p.tams.includes(filtro.t)));
@@ -238,7 +239,7 @@ const nc={cereja:"Cereja",azul:"Azul-marinho",terra:"Tons terrosos",verde:"Verde
 main.innerHTML=`<section class="loja" style="padding-top:44px"><h1>${filtro.cat||nc[filtro.g]||"Toda a coleção"}</h1><div class="filtros" role="group" aria-label="Filtros"><span>Tamanho</span>${T.map(t=>`<button data-ft="${t}" aria-pressed="${filtro.t==t}">${t}</button>`).join("")}<select aria-label="Cor"><option value="">Todas as cores</option>${Object.entries(nc).map(([k,v])=>`<option value="${k}" ${filtro.g==k?"selected":""}>${v}</option>`).join("")}</select></div>${l.length?`<div class="grade">${l.map(cartao).join("")}</div>`:`<p>Nenhuma peça com esses filtros. <button class="x" data-limpa>Limpar filtros</button></p>`}</section>`;
 main.querySelector("select").onchange=e=>{filtro.g=e.target.value;loja()}}
 function produto(p){atual=p;const zap=t=>WA+encodeURIComponent(`Oi! Quero saber sobre "${p.n}"${t?`, tamanho ${t}`:""}.`),tem=p.tams.includes(tam);
-main.innerHTML=`<section style="padding-top:26px"><p class="migalha"><a href="#/loja">Coleção</a> / <a href="#/loja/cat/${p.cat}">${p.cat}</a></p><div class="produto"><div class="foto" style="--f:${p.f}">${foto(p)}</div><div class="ficha"><h1>${p.n}</h1>${preco(p)}<p class="desc">${p.d}</p>
+main.innerHTML=`<section style="padding-top:26px"><p class="migalha"><a href="#loja">Coleção</a> / <a href="#cat-${p.cat.toLowerCase()}">${p.cat}</a></p><div class="produto"><div class="foto" style="--f:${p.f}">${foto(p)}</div><div class="ficha"><h1>${p.n}</h1>${preco(p)}<p class="desc">${p.d}</p>
 <div class="linha"><span>Tamanho</span><button class="x" data-prov>Qual é o meu tamanho?</button></div>
 <div class="tams">${T.map(t=>`<button data-t="${t}" class="${p.tams.includes(t)?"":"fora"}" aria-pressed="${tam==t}" aria-label="${t}${p.tams.includes(t)?"":", sob consulta"}">${t}</button>`).join("")}</div>
 <p class="nota" aria-live="polite">${tam?(tem?`${tam} à pronta entrega.`:`${tam} sob consulta. A gente confirma pelo WhatsApp.`):"Tamanhos tracejados são sob consulta."}${meu&&meu==tam?" É o seu tamanho sugerido.":""}</p>
@@ -247,7 +248,7 @@ ${tam&&!tem?`<a class="botao" href="${zap(tam)}">Consultar tamanho ${tam}</a>`:`
 <dl><div><dt>Cor</dt><dd>${p.cor||"A confirmar"}</dd></div><div><dt>Detalhes</dt><dd>${p.it.join("<br>")}</dd></div><div><dt>Envio</dt><dd>Para todo o Brasil</dd></div><div><dt>Pagamento</dt><dd>Pix, crédito ou débito</dd></div></dl></div></div></section>
 <section><div class="cab"><h2>Combina com você</h2></div><div class="grade">${P.filter(x=>x!=p).sort((a,b)=>(b.cat==p.cat)-(a.cat==p.cat)||(b.g==p.g)-(a.g==p.g)).slice(0,4).map(cartao).join("")}</div></section>`}
 function verSacola(){$("#qtd").textContent=sacola.reduce((s,i)=>s+i.q,0);gravar("alba-sacola",sacola);
-$("#sacola>div").innerHTML=`<div class="linha"><h2>Sacola</h2><button class="x" data-fecha>Fechar</button></div>${sacola.length?`<ul>${sacola.map((i,k)=>{const p=achar(i.id);return `<li><span class="foto" style="--f:${p.f}">${foto(p)}</span><div>${p.n}<p class="tam">Tamanho ${i.t}, ${i.q} un.</p><p>${R(val(p)*i.q)}</p><button data-tira="${k}">Remover</button></div></li>`}).join("")}</ul><p class="total"><span>Subtotal</span><span>${R(sacola.reduce((s,i)=>s+val(achar(i.id))*i.q,0))}</span></p><button class="botao" data-fim>Finalizar compra</button><p class="peq" role="status">Frete calculado na próxima etapa.</p>`:`<p>Sua sacola está vazia.</p><p style="margin-top:20px"><a class="botao" href="#/loja" data-fecha>Ver a coleção</a></p>`}`}
+$("#sacola>div").innerHTML=`<div class="linha"><h2>Sacola</h2><button class="x" data-fecha>Fechar</button></div>${sacola.length?`<ul>${sacola.map((i,k)=>{const p=achar(i.id);return `<li><span class="foto" style="--f:${p.f}">${foto(p)}</span><div>${p.n}<p class="tam">Tamanho ${i.t}, ${i.q} un.</p><p>${R(val(p)*i.q)}</p><button data-tira="${k}">Remover</button></div></li>`}).join("")}</ul><p class="total"><span>Subtotal</span><span>${R(sacola.reduce((s,i)=>s+val(achar(i.id))*i.q,0))}</span></p><button class="botao" data-fim>Finalizar compra</button><p class="peq" role="status">Frete calculado na próxima etapa.</p>`:`<p>Sua sacola está vazia.</p><p style="margin-top:20px"><a class="botao" href="#loja" data-fecha>Ver a coleção</a></p>`}`}
 /* PROVADOR DE TAMANHO */
 function sugerir(d){const med={};for(const k of["busto","cintura","quadril"])if(d[k])med[k]=+d[k];
  const real=Object.keys(med).length>0;
@@ -260,7 +261,7 @@ function sugerir(d){const med={};for(const k of["busto","cintura","quadril"])if(
 function resultado(r){const e=$(".res");if(!r){e.innerHTML=`<h2>${meu?`Última sugestão: ${meu}`:"Sua sugestão aparece aqui"}</h2><p>O cálculo é feito no seu aparelho. Suas medidas não são enviadas.</p>`;return}
  if(r.erro){e.innerHTML=`<h2>Falta um dado</h2><p>${r.erro}</p>`;return}
  if(r.fora){e.innerHTML=`<h2>Vamos ver juntas</h2><p>Suas medidas passam do nosso G. Fale com a gente para conferir peça por peça.</p><a class="botao" href="${WA+encodeURIComponent("Oi! Quero ajuda para escolher meu tamanho.")}">Falar no WhatsApp</a>`;return}
- const na=atual&&location.hash.startsWith("#/p/");
+ const na=atual&&location.hash.startsWith("#p-");
  e.innerHTML=`<p>Seu tamanho sugerido</p><p class="letra">${r.t}</p>${Object.entries(r.med).map(([k,v])=>{const[a,b]=M[r.t][k],x=(v-a)/(b-a);return `<div class="barra"><div class="t"><span>${k[0].toUpperCase()+k.slice(1)}</span><span>${x<0?"mais solto":x>1?"mais justo":"no ponto"}</span></div><i style="--p:${Math.max(3,Math.min(97,20+x*60))}"></i></div>`}).join("")}
  <button class="botao" data-usar="${r.t}">${na?`Usar tamanho ${r.t}`:`Ver peças no ${r.t}`}</button><p class="peq">${r.real?"Calculado com as medidas que você informou.":"Estimativa por altura e peso. Informe as medidas para mais precisão."} Tabela provisória.</p>`}
 $("#provador form").onsubmit=e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),tm=d.busto||d.cintura||d.quadril;
@@ -274,15 +275,15 @@ document.onclick=e=>{const b=e.target.closest("button,a");if(e.target.matches("d
  if("sacola"in d){verSacola();$("#sacola").showModal()}
  if("fecha"in d)b.closest("dialog").close();
  if(d.ft){filtro.t=filtro.t==d.ft?"":d.ft;loja()}
- if("limpa"in d){filtro={cat:"",g:"",t:""};location.hash="#/loja";loja()}
+ if("limpa"in d){filtro={cat:"",g:"",t:""};location.hash="#loja";loja()}
  if(d.t){tam=d.t;const y=scrollY;produto(atual);scrollTo(0,y);$(`[data-t=${tam}]`).focus({preventScroll:true})}
  if("add"in d){if(!tam)return $(".nota").textContent="Escolha um tamanho para continuar.";const i=sacola.find(i=>i.id==atual.id&&i.t==tam);i?i.q++:sacola.push({id:atual.id,t:tam,q:1});verSacola();$("#sacola").showModal()}
  if(d.tira){sacola.splice(+d.tira,1);verSacola()}
  if("fim"in d)$("#sacola [role=status]").textContent="No site final, este botão abre o checkout seguro da Nuvemshop.";
- if(d.usar){$("#provador").close();if(location.hash.startsWith("#/p/")){tam=d.usar;produto(atual)}else{filtro={cat:"",g:"",t:d.usar};location.hash=="#/loja"?loja():location.hash="#/loja"}}};
-function rota(){const[,a,b,c]=decodeURIComponent(location.hash).split("/");document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+ if(d.usar){$("#provador").close();if(location.hash.startsWith("#p-")){tam=d.usar;produto(atual)}else{filtro={cat:"",g:"",t:d.usar};location.hash=="#loja"?loja():location.hash="#loja"}}};
+function rota(){const[,k,v]=location.hash.match(/^#(p|cat|cor)-(.+)$/)||[],a=k=="p"?"p":k||location.hash=="#loja"?"loja":"",b=k=="p"?v:k,c=k=="cat"?CATS.find(x=>x.toLowerCase()==v):v;document.querySelectorAll("dialog[open]").forEach(d=>d.close());
  if(a=="p"&&achar(b)){tam=null;produto(achar(b))}else if(a=="loja"){const t=filtro.t;filtro={cat:b=="cat"?c:"",g:b=="cor"?c:"",t:b?"":t};loja()}else inicio();
- $("nav").innerHTML=CATS.map(k=>`<a href="#/loja/cat/${k}" ${a=="loja"&&c==k?'aria-current="page"':""}>${k}</a>`).join("");scrollTo({top:0,behavior:"instant"})}
+ $("nav").innerHTML=CATS.map(k=>`<a href="#cat-${k.toLowerCase()}" ${a=="loja"&&c==k?'aria-current="page"':""}>${k}</a>`).join("");scrollTo({top:0,behavior:"instant"})}
 addEventListener("hashchange",rota);verSacola();rota();
 </script>
 </body>
