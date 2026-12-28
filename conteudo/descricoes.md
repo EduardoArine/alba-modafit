@@ -2,11 +2,9 @@
 
 Textos para a Nuvemshop, baseados nas legendas do Instagram e nas fotos.
 
-**Falta em todas:** composição do tecido, instruções de lavagem e medidas em cm.
-
 ## 1. Conjunto frente única com calça flare azul-marinho
 
-![Conjunto frente única com calça flare azul-marinho](../prototipo/fotos/flare-azul-marinho.jpg)
+![Conjunto frente única com calça flare azul-marinho](../docs/fotos/flare-azul-marinho.jpg)
 
 Top frente única e calça flare no mesmo azul-marinho. O cós alto marca a cintura e a barra aberta alonga a silhueta. Vai do treino ao passeio só trocando o tênis.
 
@@ -20,11 +18,9 @@ Top frente única e calça flare no mesmo azul-marinho. O cós alto marca a cint
 
 **Tags:** conjunto, flare, frente única, azul-marinho
 
-**Confirmar com a Alba:** Preço à vista
-
 ## 2. Conjunto cereja com short de corrida
 
-![Conjunto cereja com short de corrida](../prototipo/fotos/conjunto-cereja-corrida.jpg)
+![Conjunto cereja com short de corrida](../docs/fotos/conjunto-cereja-corrida.jpg)
 
 Top de sustentação em cereja com short de corrida preto. O short é soltinho por fora e tem outro por dentro, na cor do top, para você correr sem se preocupar.
 
@@ -38,11 +34,9 @@ Top de sustentação em cereja com short de corrida preto. O short é soltinho p
 
 **Tags:** conjunto, corrida, short duplo, cereja, preto
 
-**Confirmar com a Alba:** Preço à vista; tecido do short (na foto parece felpudo)
-
 ## 3. Macaquito canelado marrom chocolate
 
-![Macaquito canelado marrom chocolate](../prototipo/fotos/macaquito-canelado.jpg)
+![Macaquito canelado marrom chocolate](../docs/fotos/macaquito-canelado.jpg)
 
 Peça única em marrom chocolate, com as costas como protagonistas: decote profundo e alças finas presas por uma tira. Na frente do espelho ou no treino, já é o look inteiro.
 
@@ -56,11 +50,9 @@ Peça única em marrom chocolate, com as costas como protagonistas: decote profu
 
 **Tags:** macaquito, macaquinho, canelado, marrom, costas abertas
 
-**Confirmar com a Alba:** Se o tecido é mesmo canelado (na foto parece liso)
-
 ## 4. Conjunto friso preto
 
-![Conjunto friso preto](../prototipo/fotos/conjunto-friso-preto.jpg)
+![Conjunto friso preto](../docs/fotos/conjunto-friso-preto.jpg)
 
 Regata de alças finas e short pretos, desenhados por frisos brancos. As linhas acompanham o corpo e dão acabamento a um básico que combina com tudo.
 
@@ -74,11 +66,9 @@ Regata de alças finas e short pretos, desenhados por frisos brancos. As linhas 
 
 **Tags:** conjunto, friso, preto, short, regata
 
-**Confirmar com a Alba:** Preço à vista
-
 ## 5. Conjunto fit frente única cereja
 
-![Conjunto fit frente única cereja](../prototipo/fotos/frente-unica-cereja.jpg)
+![Conjunto fit frente única cereja](../docs/fotos/frente-unica-cereja.jpg)
 
 Regata frente única e short em cereja, com duas listras brancas na lateral. A regata cobre até a cintura, para quem quer cor sem deixar a barriga de fora.
 
@@ -94,7 +84,7 @@ Regata frente única e short em cereja, com duas listras brancas na lateral. A r
 
 ## 6. Vestido para beach tennis e tênis
 
-![Vestido para beach tennis e tênis](../prototipo/fotos/vestido-beach-tennis.jpg)
+![Vestido para beach tennis e tênis](../docs/fotos/vestido-beach-tennis.jpg)
 
 Vestido preto com vivo branco que contorna o busto e desce pela lateral. Leve no visual e pronto para a quadra, a areia e o depois do jogo.
 
@@ -108,11 +98,9 @@ Vestido preto com vivo branco que contorna o busto e desce pela lateral. Leve no
 
 **Tags:** vestido, beach tennis, tênis, preto
 
-**Confirmar com a Alba:** Preço à vista; tamanhos; se tem short interno e bolso para bola
-
 ## 7. Conjunto confort bege
 
-![Conjunto confort bege](../prototipo/fotos/conjunto-confort-bege.jpg)
+![Conjunto confort bege](../docs/fotos/conjunto-confort-bege.jpg)
 
 Top e short em bege claro para os dias em que conforto vem primeiro. O cós alto e largo dá firmeza, e o short solto deixa o movimento livre.
 
@@ -126,11 +114,9 @@ Top e short em bege claro para os dias em que conforto vem primeiro. O cós alto
 
 **Tags:** conjunto, confort, bege, short solto
 
-**Confirmar com a Alba:** Se o short tem short interno
-
 ## 8. Baby look com proteção UV azul-marinho
 
-![Baby look com proteção UV azul-marinho](../prototipo/fotos/baby-look-uv.jpg)
+![Baby look com proteção UV azul-marinho](../docs/fotos/baby-look-uv.jpg)
 
 De frente, uma baby look azul-marinho clássica. De costas, a surpresa: abertura transpassada. Com proteção UV para treinar ao ar livre.
 
@@ -144,11 +130,9 @@ De frente, uma baby look azul-marinho clássica. De costas, a surpresa: abertura
 
 **Tags:** baby look, blusa, proteção UV, azul-marinho
 
-**Confirmar com a Alba:** Fator de proteção e laudo do tecido; foto das costas
-
 ## 9. Conjunto friso com faixa de cabelo
 
-![Conjunto friso com faixa de cabelo](../prototipo/fotos/conjunto-friso-faixa.jpg)
+![Conjunto friso com faixa de cabelo](../docs/fotos/conjunto-friso-faixa.jpg)
 
 A linha friso na versão legging: regata de alças finas, calça comprida e faixa de cabelo para completar. Tudo em preto, com frisos brancos.
 
@@ -162,11 +146,9 @@ A linha friso na versão legging: regata de alças finas, calça comprida e faix
 
 **Tags:** conjunto, friso, legging, faixa de cabelo, preto
 
-**Confirmar com a Alba:** Preço à vista; tamanhos
-
 ## 10. Macaquinho verde-sálvia com costas cruzadas
 
-![Macaquinho verde-sálvia com costas cruzadas](../prototipo/fotos/macaquinho-costas-cruzadas.jpg)
+![Macaquinho verde-sálvia com costas cruzadas](../docs/fotos/macaquinho-costas-cruzadas.jpg)
 
 Macaquinho em verde-sálvia com alças finas que se cruzam nas costas abertas. O bolso lateral guarda o celular, e você sai só com o essencial.
 
@@ -180,11 +162,9 @@ Macaquinho em verde-sálvia com alças finas que se cruzam nas costas abertas. O
 
 **Tags:** macaquinho, verde, costas cruzadas, bolso
 
-**Confirmar com a Alba:** Nome da cor; se o celular cabe no bolso
-
 ## 11. Conjunto terroso com detalhes em bege
 
-![Conjunto terroso com detalhes em bege](../prototipo/fotos/conjunto-terroso.jpg)
+![Conjunto terroso com detalhes em bege](../docs/fotos/conjunto-terroso.jpg)
 
 Top e short em tom terroso, com um recorte claro que desenha o top. O cós bem alto abraça a cintura e acompanha cada movimento.
 
@@ -198,11 +178,9 @@ Top e short em tom terroso, com um recorte claro que desenha o top. O cós bem a
 
 **Tags:** conjunto, terroso, marrom, bege, cós alto
 
-**Confirmar com a Alba:** Nome da cor
-
 ## 12. Conjunto para corrida ou pedal
 
-![Conjunto para corrida ou pedal](../prototipo/fotos/conjunto-corrida-pedal.jpg)
+![Conjunto para corrida ou pedal](../docs/fotos/conjunto-corrida-pedal.jpg)
 
 Top e bermuda pretos com friso pink, feitos para quem treina na rua. A bermuda mais comprida vai bem na corrida e no pedal, com bolso lateral para o que precisa ir junto.
 
@@ -215,5 +193,3 @@ Top e bermuda pretos com friso pink, feitos para quem treina na rua. A bermuda m
 **Descrição para o Google:** Top e bermuda pretos com friso pink e bolso lateral, para corrida ou pedal. Pronta entrega e envio para todo o Brasil.
 
 **Tags:** conjunto, corrida, pedal, bermuda, bolso, preto, pink
-
-**Confirmar com a Alba:** Nome da cor do friso
