@@ -34,7 +34,7 @@ nav a:hover,nav a[aria-current]{border-color:currentColor}
 .capa .fala{padding:clamp(40px,7vw,96px) 0 clamp(40px,7vw,96px) var(--lado);align-self:center;position:relative;z-index:1}
 .capa h1{font-size:clamp(42px,5.6vw,84px)}
 .capa p{margin:22px 0 30px;max-width:38ch;font-size:18px}
-.capa .cena{position:relative;min-height:380px}
+.capa .cena{position:relative;overflow:hidden;min-height:380px}
 .capa .sol{position:absolute;left:50%;bottom:0;width:118%;transform:translateX(-50%)}
 .capa .look{position:absolute;inset:4% 0 0;margin:auto;height:96%;width:100%}
 .capa .cena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -54,11 +54,17 @@ section{padding:clamp(48px,7vw,96px) var(--lado) 0}
 .preco span{color:var(--suave);font-size:14.5px;display:block}
 .tam{color:var(--suave);font-size:14.5px;margin-top:4px}
 .cores{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
-.cores a{min-height:clamp(220px,30vw,430px);display:flex;align-items:end;padding:24px;color:#fff;font:400 clamp(24px,2.6vw,36px)/1.1 var(--titulo);position:relative;overflow:hidden}
+.cores a{min-height:clamp(260px,38vw,560px);display:flex;align-items:end;padding:24px;color:#fff;font:400 clamp(24px,2.6vw,36px)/1.1 var(--titulo);position:relative;overflow:hidden}
 .cores svg{position:absolute;right:-34%;bottom:-20%;height:125%;opacity:.95;transition:transform .5s}
 .cores a:hover svg{transform:translateY(-10px)}
-.cores span{position:relative}
+.cores img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.cores a:hover img{transform:scale(1.03)}
+.cores a::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,#1d100bcc)}
+.cores span{position:relative;z-index:1}
 .faixa{margin-top:clamp(56px,8vw,110px);background:var(--tinta);color:#f6eee4;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(48px,7vw,96px) var(--lado)}
+.faixa{position:relative;overflow:hidden}
+.faixa .sol{position:absolute;right:-6%;bottom:0;width:min(760px,80%);opacity:.13}
+.faixa>:not(.sol){position:relative}
 .faixa h2{font-size:clamp(32px,4.4vw,60px)}
 .faixa p{max-width:44ch;margin-bottom:26px;font-size:17px}
 .faixa .botao{background:#f6eee4;color:var(--tinta)}
@@ -122,9 +128,9 @@ header{grid-template-columns:1fr auto;row-gap:8px;padding-bottom:0}
 nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);padding:0 var(--lado) 8px;scrollbar-width:none}
 .marca{padding-left:0}
 .capa,.produto,.prov,.faixa,.info,.rod{grid-template-columns:1fr}
-.capa .fala{padding:44px var(--lado) 0}.capa .cena{min-height:430px}
+.capa .fala{padding:44px var(--lado) 36px}.capa .cena{min-height:430px}
 .grade{grid-template-columns:1fr 1fr;gap:28px 12px}
-.cores{grid-template-columns:1fr}.cores a{min-height:210px}.cores svg{height:170%;bottom:-60%;right:-8%}
+.cores{grid-template-columns:1fr}.cores a{min-height:330px}.cores svg{height:170%;bottom:-60%;right:-8%}
 .ficha{position:static}.filtros select{margin-left:0}
 .letra{font-size:88px}
 }
@@ -145,7 +151,7 @@ nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);pa
     <div><h3>Atendimento</h3><a href="https://wa.me/5519971115370">WhatsApp (19) 97111-5370</a><a href="https://www.instagram.com/alba.modafit/">Instagram @alba.modafit</a></div>
     <div><h3>Pagamento</h3><p>Pix, cartão de crédito e cartão de débito</p></div>
   </div>
-  <p class="leg">Protótipo para aprovação. Ilustrações, medidas e disponibilidade são provisórias. CNPJ, endereço e políticas de troca e privacidade entram antes do lançamento.</p>
+  <p class="leg">Protótipo para aprovação. Medidas e disponibilidade são provisórias. CNPJ, endereço e políticas de troca e privacidade entram antes do lançamento.</p>
 </footer>
 <dialog id="sacola" aria-label="Sacola"><div></div></dialog>
 <dialog id="provador" aria-label="Descubra seu tamanho">
@@ -183,12 +189,12 @@ const P=[
 {id:"conjunto-friso-preto",n:"Conjunto friso preto",cat:"Conjuntos",cor:"Preto com friso branco",g:"preto",av:null,par:66.5,tams:["M"],c:["#211e1e","#f4efe9"],f:"#e9e4de",s:["top","short"]},
 {id:"frente-unica-cereja",n:"Conjunto fit frente única",cat:"Conjuntos",cor:"Cereja",g:"cereja",av:119.9,par:63.84,tams:["M"],c:["#7d1a33","#a03a54"],f:"#f0e6e0",s:["halter","short"]},
 {id:"vestido-beach-tennis",n:"Vestido para beach tennis e tênis",cat:"Vestidos",cor:"Preto com vivo branco",g:"preto",av:null,par:69.95,tams:[],c:["#211e1e","#f4efe9"],f:"#ecdcd7",s:["vestido"]},
-{id:"conjunto-confort-bege",n:"Conjunto confort",cat:"Conjuntos",cor:"Bege",g:"terra",av:119.9,par:null,tams:["P"],c:["#c3a688","#a98a6b"],f:"#e5e5da",s:["top","legging"]},
-{id:"baby-look-uv",n:"Baby look com proteção UV",cat:"Blusas",cor:null,g:"",av:49.9,par:null,tams:["M"],c:["#a08e80","#7f6e61"],f:"#eee8e1",s:["baby"],d:"Costas nuas transpassadas."},
+{id:"conjunto-confort-bege",n:"Conjunto confort",cat:"Conjuntos",cor:"Bege",g:"terra",av:119.9,par:null,tams:["P"],c:["#c3b5a2","#a39480"],f:"#e5e5da",s:["top","short"]},
+{id:"baby-look-uv",n:"Baby look com proteção UV",cat:"Blusas",cor:"Azul-marinho",g:"azul",av:49.9,par:null,tams:["M"],c:["#1b2136","#39415c"],f:"#eee8e1",s:["baby"],d:"Costas nuas transpassadas."},
 {id:"conjunto-friso-faixa",n:"Conjunto friso com faixa de cabelo",cat:"Conjuntos",cor:"Preto com friso branco",g:"preto",av:null,par:79.82,tams:[],c:["#211e1e","#f4efe9"],f:"#e9e4de",s:["top","legging"],d:"Acompanha faixa de cabelo."},
-{id:"macaquinho-costas-cruzadas",n:"Macaquinho com costas cruzadas",cat:"Macaquinhos",cor:null,g:"",av:119.9,par:null,tams:["G"],c:["#8d7b6d","#6d5d51"],f:"#e3e4d9",s:["macaquito"],d:"Bolso lateral e alças cruzadas nas costas."},
-{id:"conjunto-terroso",n:"Conjunto terroso com detalhes em bege",cat:"Conjuntos",cor:"Tom terroso com bege",g:"terra",av:119.9,par:null,tams:["M"],c:["#8b5138","#dcc4a6"],f:"#ebe1d5",s:["top","legging"],d:"Cós alto."},
-{id:"conjunto-corrida-pedal",n:"Conjunto para corrida ou pedal",cat:"Conjuntos",cor:null,g:"",av:119.9,par:null,tams:["G"],c:["#94867a","#6f6359"],f:"#e6e6de",s:["top","short"],d:"Bolso lateral."}
+{id:"macaquinho-costas-cruzadas",n:"Macaquinho com costas cruzadas",cat:"Macaquinhos",cor:"Verde-sálvia",g:"verde",av:119.9,par:null,tams:["G"],c:["#8ba595","#6b8475"],f:"#e3e4d9",s:["macaquito"],d:"Bolso lateral e alças cruzadas nas costas."},
+{id:"conjunto-terroso",n:"Conjunto terroso com detalhes em bege",cat:"Conjuntos",cor:"Tom terroso com bege",g:"terra",av:119.9,par:null,tams:["M"],c:["#5a2f2d","#e8e2d6"],f:"#ebe1d5",s:["top","short"],d:"Cós alto."},
+{id:"conjunto-corrida-pedal",n:"Conjunto para corrida ou pedal",cat:"Conjuntos",cor:"Preto com friso pink",g:"preto",av:119.9,par:null,tams:["G"],c:["#211e1e","#d0246d"],f:"#e6e6de",s:["top","short"],d:"Bolso lateral."}
 ];
 /* MEDIDAS PROVISÓRIAS: trocar pela tabela real das peças. */
 const M={P:{busto:[82,89],cintura:[62,70],quadril:[90,98]},M:{busto:[89,97],cintura:[70,78],quadril:[98,106]},G:{busto:[97,105],cintura:[78,87],quadril:[106,114]}};
@@ -208,7 +214,8 @@ const arte=p=>{let o="";p.s.forEach((k,i)=>{const cor=p.c2&&i?p.c[1]:p.c[0],det=
  if(!i)o+=`<text x="151" y="${k=="baby"?150:k=="macaquito"||k=="vestido"?128:134}" text-anchor="middle" font-family="Marcellus,serif" font-size="9" letter-spacing="2.5" fill="#fff" opacity=".85">ALBA</text>`});
  return `<svg viewBox="0 0 300 400" aria-hidden="true">${o}</svg>`};
 const src=id=>window.FOTOS?window.FOTOS[id]:`fotos/${id}.jpg`;
-const img=(id,alt)=>src(id)?`<img src="${src(id)}" alt="${alt}" onerror="this.remove()">`:"";
+const FOCO={"conjunto-friso-preto":"50% 75%","macaquito-canelado":"60% 70%","conjunto-terroso":"50% 60%","flare-azul-marinho":"50% 60%","conjunto-friso-faixa":"50% 60%",capa:"50% 22%"};
+const img=(id,alt)=>src(id)?`<img src="${src(id)}" alt="${alt}" style="object-position:${FOCO[id]||"50% 50%"}" onerror="this.remove()">`:"";
 const foto=p=>arte(p)+img(p.id,p.n);
 const R=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const val=p=>p.av??p.par*2;
@@ -222,11 +229,11 @@ function inicio(){main.innerHTML=`
 <div class="capa"><div class="fala"><h1>Seu movimento.<br>Seu estilo.<br>Sua evolução.</h1><p>Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.</p><a class="botao" href="#/loja">Ver a coleção</a></div>
 <div class="cena">${raios()}${arte(P[0]).replace("<svg",'<svg class="look"')}${img("capa","Modelo usando conjunto Alba")}</div></div>
 <section><div class="cab"><h2>Acabou de chegar</h2><a href="#/loja">Ver tudo</a></div><div class="grade">${P.slice(0,8).map(cartao).join("")}</div></section>
-<section><div class="cab"><h2>Escolha pela cor</h2></div><div class="cores">${[["cereja","Cereja","#7d1a33",4,"#a03a54"],["azul","Azul-marinho","#1f2d50",0,"#3a4d7c"],["terra","Tons terrosos","#6b4231",2,"#93634c"]].map(([g,n,c,i,k])=>`<a href="#/loja/cor/${g}" style="background:${c}">${arte({...P[i],c:[k,"#ffffff55"]})}<span>${n}</span></a>`).join("")}</div></section>
-<div class="faixa"><h2>Compre no tamanho certo, sem sair de casa</h2><div><p>Conte sua altura, seu peso e como gosta da peça. O provador sugere o tamanho e mostra o que está disponível à pronta entrega.</p><button class="botao" data-prov>Descobrir meu tamanho</button></div></div>
+<section><div class="cab"><h2>Escolha pela cor</h2></div><div class="cores">${[["cereja","Cereja","#7d1a33",4,"#a03a54"],["azul","Azul-marinho","#1f2d50",0,"#3a4d7c"],["terra","Tons terrosos","#6b4231",2,"#93634c"]].map(([g,n,c,i,k])=>`<a href="#/loja/cor/${g}" style="background:${c}">${arte({...P[i],c:[k,"#ffffff55"]})}${img({cereja:"frente-unica-cereja",azul:"flare-azul-marinho",terra:"conjunto-terroso"}[g],"")}<span>${n}</span></a>`).join("")}</div></section>
+<div class="faixa">${raios()}<h2>Compre no tamanho certo, sem sair de casa</h2><div><p>Conte sua altura, seu peso e como gosta da peça. O provador sugere o tamanho e mostra o que está disponível à pronta entrega.</p><button class="botao" data-prov>Descobrir meu tamanho</button></div></div>
 <section><div class="info"><div><h3>Pronta entrega</h3><p>As peças saem de Americana, SP, para todo o Brasil.</p></div><div><h3>Pagamento fácil</h3><p>Pix, cartão de crédito ou débito.</p></div><div><h3>Gente de verdade</h3><p>Dúvida sobre tecido ou caimento? <a class="elo" href="${WA}">Fale no WhatsApp</a></p></div></div></section>`}
 function loja(){const l=P.filter(p=>(!filtro.cat||p.cat==filtro.cat)&&(!filtro.g||p.g==filtro.g)&&(!filtro.t||p.tams.includes(filtro.t)));
-const nc={cereja:"Cereja",azul:"Azul-marinho",terra:"Tons terrosos",preto:"Preto"};
+const nc={cereja:"Cereja",azul:"Azul-marinho",terra:"Tons terrosos",verde:"Verde-sálvia",preto:"Preto"};
 main.innerHTML=`<section class="loja" style="padding-top:44px"><h1>${filtro.cat||nc[filtro.g]||"Toda a coleção"}</h1><div class="filtros" role="group" aria-label="Filtros"><span>Tamanho</span>${T.map(t=>`<button data-ft="${t}" aria-pressed="${filtro.t==t}">${t}</button>`).join("")}<select aria-label="Cor"><option value="">Todas as cores</option>${Object.entries(nc).map(([k,v])=>`<option value="${k}" ${filtro.g==k?"selected":""}>${v}</option>`).join("")}</select></div>${l.length?`<div class="grade">${l.map(cartao).join("")}</div>`:`<p>Nenhuma peça com esses filtros. <button class="x" data-limpa>Limpar filtros</button></p>`}</section>`;
 main.querySelector("select").onchange=e=>{filtro.g=e.target.value;loja()}}
 function produto(p){atual=p;const zap=t=>WA+encodeURIComponent(`Oi! Quero saber sobre "${p.n}"${t?`, tamanho ${t}`:""}.`),tem=p.tams.includes(tam);
