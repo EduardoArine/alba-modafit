@@ -145,7 +145,7 @@ nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);pa
 </style>
 </head>
 <body>
-<p class="aviso">Pronta entrega e envio para todo o Brasil</p>
+<p class="aviso" id="topo">Pronta entrega e envio para todo o Brasil</p>
 <header>
   <nav aria-label="Categorias"></nav>
   <a class="marca" href="#inicio">ALBA</a>
@@ -154,11 +154,11 @@ nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);pa
 <main></main>
 <footer>
   <div class="rod">
-    <div><p class="marca">ALBA</p><p>Moda fitness feminina. Americana, SP.</p></div>
-    <div><h3>Atendimento</h3><a href="https://wa.me/5519971115370">WhatsApp (19) 97111-5370</a><a href="https://www.instagram.com/alba.modafit/">Instagram @alba.modafit</a></div>
-    <div><h3>Pagamento</h3><p>Pix, cartão de crédito e cartão de débito</p></div>
+    <div><p class="marca">ALBA</p><p id="sobre">Moda fitness feminina. Americana, SP.</p></div>
+    <div><h3>Atendimento</h3><a id="zap" href="https://wa.me/5519971115370">WhatsApp (19) 97111-5370</a><a id="insta" href="https://www.instagram.com/alba.modafit/">Instagram @alba.modafit</a></div>
+    <div><h3>Pagamento</h3><p id="pagto">Pix, cartão de crédito ou débito</p></div>
   </div>
-  <p class="leg">Protótipo para aprovação. Medidas e disponibilidade são provisórias. CNPJ, endereço e políticas de troca e privacidade entram antes do lançamento.</p>
+  <p class="leg" id="leg">Protótipo para aprovação. Medidas e disponibilidade são provisórias. CNPJ, endereço e políticas de troca e privacidade entram antes do lançamento.</p>
 </footer>
 <dialog id="sacola" aria-label="Sacola"><div></div></dialog>
 <dialog id="provador" aria-label="Descubra seu tamanho">
@@ -205,9 +205,12 @@ let P=[
 {id:"conjunto-corrida-pedal",n:"Conjunto para corrida ou pedal",cat:"Conjuntos",cor:"Preto com friso pink",g:"preto",av:119.9,par:null,tams:["G"],c:["#211e1e","#d0246d"],f:"#e6e6de",s:["top","short"],d:"Top e bermuda pretos com friso pink, feitos para quem treina na rua. A bermuda mais comprida vai bem na corrida e no pedal, com bolso lateral para o que precisa ir junto.",it:["Top de alças largas", "Bermuda de cós alto", "Bolso lateral e friso pink"]}
 ];
 /* MEDIDAS PROVISÓRIAS: trocar pela tabela real das peças. */
-const M={P:{busto:[82,89],cintura:[62,70],quadril:[90,98]},M:{busto:[89,97],cintura:[70,78],quadril:[98,106]},G:{busto:[97,105],cintura:[78,87],quadril:[106,114]}};
+let M={P:{busto:[82,89],cintura:[62,70],quadril:[90,98]},M:{busto:[89,97],cintura:[70,78],quadril:[98,106]},G:{busto:[97,105],cintura:[78,87],quadril:[106,114]}};
 let CATS=["Conjuntos","Macaquinhos","Vestidos","Blusas"];
-const T=["P","M","G"],WA="https://wa.me/5519971115370?text=";
+const T=["P","M","G"];
+/* TEXTOS PADRÃO: valem quando a aba Configurações não responde ou o campo está inválido. */
+const PADRAO={"foto-de-capa":"capa.jpg","frase-principal":"Seu movimento. / Seu estilo. / Sua evolução.","texto-da-capa":"Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.","texto-do-botao":"Ver a coleção","aviso-no-topo":"Pronta entrega e envio para todo o Brasil",whatsapp:"5519971115370",instagram:"alba.modafit","sobre-a-marca":"Moda fitness feminina. Americana, SP.",entrega:"As peças saem de Americana, SP, para todo o Brasil.",pagamento:"Pix, cartão de crédito ou débito","aviso-do-rodape":"Protótipo para aprovação. Medidas e disponibilidade são provisórias. CNPJ, endereço e políticas de troca e privacidade entram antes do lançamento.","aviso-das-medidas":"Tabela provisória."};
+let C={...PADRAO},WA=`https://wa.me/${C.whatsapp}?text=`;
 const D={
 halter:"M138 58C134 84 118 100 103 112L99 168Q150 179 201 168L197 112C182 100 166 84 162 58Q150 72 138 58Z",
 top:"M111 58L126 58C128 84 138 97 150 97C162 97 172 84 174 58L189 58C189 88 195 104 207 114L203 168Q150 179 97 168L93 114C105 104 111 88 111 58Z",
@@ -238,12 +241,12 @@ const raios=()=>{let r="";for(let i=0;i<=16;i++){const a=Math.PI*i/16,x=Math.cos
 const destaque=()=>{const l=[["cereja","frente-unica-cereja"],["azul-marinho","flare-azul-marinho"],["tons-terrosos","conjunto-terroso"]].map(([g,id])=>[g,P.find(p=>p.id==id&&p.g==g)||P.find(p=>p.g==g)]).filter(x=>x[1]);
  return l.length?`<section><div class="cab"><h2>Escolha pela cor</h2></div><div class="cores" style="--n:${l.length}">${l.map(([g,p])=>`<a href="#cor-${g}" style="background:${p.f}">${foto({...p,n:""})}<span>${cores()[g]}</span></a>`).join("")}</div></section>`:""};
 function inicio(){main.innerHTML=`
-<div class="capa"><div class="fala"><h1>Seu movimento.<br>Seu estilo.<br>Sua evolução.</h1><p>Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.</p><a class="botao" href="#loja">Ver a coleção</a></div>
-<div class="cena">${raios()}${img("capa","Modelo usando conjunto Alba")}</div></div>
+<div class="capa"><div class="fala"><h1>${C["frase-principal"].split(/\s+\/\s+|\s*\n\s*/).map(esc).join("<br>")}</h1><p>${esc(C["texto-da-capa"])}</p><a class="botao" href="#loja">${esc(C["texto-do-botao"])}</a></div>
+<div class="cena">${raios()}${img("capa","Modelo usando conjunto Alba",fotoUrl(C["foto-de-capa"])||src("capa"))}</div></div>
 <section><div class="cab"><h2>Acabou de chegar</h2><a href="#loja">Ver tudo</a></div><div class="grade">${P.slice(0,8).map(cartao).join("")}</div></section>
 ${destaque()}
 <div class="faixa">${raios()}<h2>Compre no tamanho certo, sem sair de casa</h2><div><p>Conte sua altura, seu peso e como gosta da peça. O provador sugere o tamanho e mostra o que está disponível à pronta entrega.</p><button class="botao" data-prov>Descobrir meu tamanho</button></div></div>
-<section><div class="info"><div><h3>Pronta entrega</h3><p>As peças saem de Americana, SP, para todo o Brasil.</p></div><div><h3>Pagamento fácil</h3><p>Pix, cartão de crédito ou débito.</p></div><div><h3>Gente de verdade</h3><p>Dúvida sobre tecido ou caimento? <a class="elo" href="${WA}">Fale no WhatsApp</a></p></div></div></section>`}
+<section><div class="info"><div><h3>Pronta entrega</h3><p>${esc(C.entrega)}</p></div><div><h3>Pagamento fácil</h3><p>${esc(C.pagamento)}</p></div><div><h3>Gente de verdade</h3><p>Dúvida sobre tecido ou caimento? <a class="elo" href="${WA}">Fale no WhatsApp</a></p></div></div></section>`}
 const NC={cereja:"Cereja","azul-marinho":"Azul-marinho","tons-terrosos":"Tons terrosos","verde-salvia":"Verde-sálvia",preto:"Preto"};
 const cores=()=>Object.fromEntries(P.filter(p=>p.g).map(p=>[p.g,p.gn||NC[p.g]]));
 function loja(){const l=P.filter(p=>(!filtro.cat||p.cat==filtro.cat)&&(!filtro.g||p.g==filtro.g)&&(!filtro.t||p.tams.includes(filtro.t)));
@@ -257,7 +260,7 @@ main.innerHTML=`<section style="padding-top:26px"><p class="migalha"><a href="#l
 <p class="nota" aria-live="polite">${tam?(tem?`${tam} à pronta entrega.`:`${tam} sob consulta. A gente confirma pelo WhatsApp.`):"Tamanhos tracejados são sob consulta."}${meu&&meu==tam?" É o seu tamanho sugerido.":""}</p>
 ${tam&&!tem?`<a class="botao" href="${zap(tam)}">Consultar tamanho ${tam}</a>`:`<button class="botao" data-add>${tam?"Adicionar à sacola":"Escolha um tamanho"}</button>`}
 <a class="botao claro" href="${zap()}">Tirar dúvida no WhatsApp</a>
-<dl><div><dt>Cor</dt><dd>${p.cor||"A confirmar"}</dd></div><div><dt>Detalhes</dt><dd>${p.it.join("<br>")||"Fale com a gente para saber mais"}</dd></div><div><dt>Envio</dt><dd>Para todo o Brasil</dd></div><div><dt>Pagamento</dt><dd>Pix, crédito ou débito</dd></div></dl></div></div></section>
+<dl><div><dt>Cor</dt><dd>${p.cor||"A confirmar"}</dd></div><div><dt>Detalhes</dt><dd>${p.it.join("<br>")||"Fale com a gente para saber mais"}</dd></div><div><dt>Envio</dt><dd>Para todo o Brasil</dd></div><div><dt>Pagamento</dt><dd>${esc(C.pagamento)}</dd></div></dl></div></div></section>
 <section><div class="cab"><h2>Combina com você</h2></div><div class="grade">${P.filter(x=>x!=p).sort((a,b)=>(b.cat==p.cat)-(a.cat==p.cat)||(b.g==p.g)-(a.g==p.g)).slice(0,4).map(cartao).join("")}</div></section>`}
 const pedido=()=>{const l=sacola.map(i=>{const p=achar(i.id),v=p.promo||p.av?R(val(p)*i.q):!p.par?"preço a combinar":`2x de ${R(p.par*i.q)} (${R(p.par*2*i.q)})`;return `• ${i.q}x ${p.nome||p.n}, tamanho ${i.t}: ${v}`});
  return WA+encodeURIComponent(`Oi, Alba! Quero fazer este pedido:\n\n${l.join("\n")}\n\nTotal das peças: ${R(sacola.reduce((s,i)=>s+val(achar(i.id))*i.q,0))}\n\nPode confirmar a disponibilidade e o frete?`.replace(/\u00a0/g," "))};
@@ -277,7 +280,7 @@ function resultado(r){const e=$(".res");if(!r){e.innerHTML=`<h2>${meu?`Última s
  if(r.fora){e.innerHTML=`<h2>Vamos ver juntas</h2><p>Suas medidas passam do nosso G. Fale com a gente para conferir peça por peça.</p><a class="botao" href="${WA+encodeURIComponent("Oi! Quero ajuda para escolher meu tamanho.")}">Falar no WhatsApp</a>`;return}
  const na=atual&&location.hash.startsWith("#p-");
  e.innerHTML=`<p>Seu tamanho sugerido</p><p class="letra">${r.t}</p>${Object.entries(r.med).map(([k,v])=>{const[a,b]=M[r.t][k],x=(v-a)/(b-a);return `<div class="barra"><div class="t"><span>${k[0].toUpperCase()+k.slice(1)}</span><span>${x<0?"mais solto":x>1?"mais justo":"no ponto"}</span></div><i style="--p:${Math.max(3,Math.min(97,20+x*60))}"></i></div>`}).join("")}
- <button class="botao" data-usar="${r.t}">${na?`Usar tamanho ${r.t}`:`Ver peças no ${r.t}`}</button><p class="peq">${r.real?"Calculado com as medidas que você informou.":"Estimativa por altura e peso. Informe as medidas para mais precisão."} Tabela provisória.</p>`}
+ <button class="botao" data-usar="${r.t}">${na?`Usar tamanho ${r.t}`:`Ver peças no ${r.t}`}</button><p class="peq">${r.real?"Calculado com as medidas que você informou.":"Estimativa por altura e peso. Informe as medidas para mais precisão."} ${esc(C["aviso-das-medidas"])}</p>`}
 $("#provador form").onsubmit=e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),tm=d.busto||d.cintura||d.quadril;
  const ruim=[...f.elements].find(i=>i.type=="number"&&!i.checkValidity());
  let r;if(ruim)r={erro:`Confira o campo ${ruim.parentElement.firstChild.textContent.trim()}: use um valor entre ${ruim.min} e ${ruim.max}.`};
@@ -294,16 +297,17 @@ document.onclick=e=>{const b=e.target.closest("button,a");if(e.target.matches("d
  if("add"in d){if(!tam)return $(".nota").textContent="Escolha um tamanho para continuar.";const i=sacola.find(i=>i.id==atual.id&&i.t==tam);i?i.q++:sacola.push({id:atual.id,t:tam,q:1});verSacola();$("#sacola").showModal()}
  if(d.tira){sacola.splice(+d.tira,1);verSacola()}
  if(d.usar){$("#provador").close();if(location.hash.startsWith("#p-")){tam=d.usar;produto(atual)}else{filtro={cat:"",g:"",t:d.usar};location.hash=="#loja"?loja():location.hash="#loja"}}};
-function rota(){const[,k,v]=location.hash.match(/^#(p|cat|cor)-(.+)$/)||[],a=k=="p"?"p":k||location.hash=="#loja"?"loja":"",b=k=="p"?v:k,c=k=="cat"?CATS.find(x=>slug(x)==v):v;document.querySelectorAll("dialog[open]").forEach(d=>d.close());
+function rota(ev){const[,k,v]=location.hash.match(/^#(p|cat|cor)-(.+)$/)||[],a=k=="p"?"p":k||location.hash=="#loja"?"loja":"",b=k=="p"?v:k,c=k=="cat"?CATS.find(x=>slug(x)==v):v;if(ev)document.querySelectorAll("dialog[open]").forEach(d=>d.close());
  if(a=="p"&&achar(b)){tam=null;produto(achar(b))}else if(a=="loja"){const t=filtro.t;filtro={cat:b=="cat"?c:"",g:b=="cor"?c:"",t:b?"":t};loja()}else inicio();
  $("nav").innerHTML=CATS.map(k=>`<a href="#cat-${slug(k)}" ${a=="loja"&&c==k?'aria-current="page"':""}>${k}</a>`).join("");scrollTo({top:0,behavior:"instant"})}
 /* PLANILHA: catálogo editado no Google Planilhas. As colunas são achadas pelo título. */
-const PLANILHA="https://docs.google.com/spreadsheets/d/12Eg-XdK2AmKeCf6BBIUZVTaDPo_S_wVofsXHaNLr7G8/gviz/tq?tqx=out:json&sheet=Produtos&headers=1",BASE=P;
+const PLANILHA="https://docs.google.com/spreadsheets/d/12Eg-XdK2AmKeCf6BBIUZVTaDPo_S_wVofsXHaNLr7G8/gviz/tq?tqx=out:json&headers=1&sheet=",BASE=P;
 const esc=s=>String(s??"").trim().replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const num=v=>{if(typeof v=="string"){v=v.replace(/[^\d,.]/g,"");v=+(v.includes(",")?v.replace(/\./g,"").replace(",","."):v)}return v>0?v:null};
 function fotoUrl(v){v=String(v??"").trim();const d=v.match(/^https:\/\/drive\.google\.com\/.*?(?:\/d\/|[?&]id=)([\w-]{20,})/);
  return d?`https://drive.google.com/thumbnail?id=${d[1]}&sz=w1200`:/^[\w-]+\.(jpe?g|png|webp)$/i.test(v)?(window.FOTOS?window.FOTOS[v.replace(/\.\w+$/,"")]:"fotos/"+v):null}
-function converter(txt){const t=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1)).table,col=t.cols.map(c=>slug(c.label)),usados=new Set(),out=[];
+const tabela=txt=>JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIndexOf("}")+1)).table;
+function converter(txt){const t=tabela(txt),col=t.cols.map(c=>slug(c.label)),usados=new Set(),out=[];
  if(!["mostrar-no-site","nome","p","m","g"].every(c=>col.includes(c)))throw Error("colunas");
  for(const l of t.rows){const v=n=>l.c[col.indexOf(n)]?.v??null,nome=String(v("nome")??"").trim();
   if(!nome||v("mostrar-no-site")!==true)continue;
@@ -313,13 +317,39 @@ function converter(txt){const t=JSON.parse(txt.slice(txt.indexOf("{"),txt.lastIn
    tams:T.filter(x=>v(x.toLowerCase())===true),d:esc(v("descricao")),it:String(v("destaques")??"").split(";").map(esc).filter(Boolean),u:fotoUrl(v("foto")),s:base.s,c:base.c,c2:base.c2,f:base.f||"#ebe1d5"})}
  return out}
 const ORDEM=CATS,usar=l=>{P=l;const c=[...new Set(P.map(p=>p.cat))];CATS=[...ORDEM.filter(x=>c.includes(x)),...c.filter(x=>!ORDEM.includes(x))]};
-let guardado=ler("alba-catalogo",null);
-const buscar=fetch(PLANILHA,{signal:AbortSignal.timeout?.(10000)}).then(r=>r.ok?r.text():Promise.reject()).then(converter).catch(()=>null);
-const aplicar=l=>{if(!l?.length||JSON.stringify(l)==JSON.stringify(P))return false;gravar("alba-catalogo",l);usar(l);return true};
+/* Aba Configurações: coluna Item e coluna Valor. Só os avisos podem ficar vazios. */
+function configurar(txt){const t=tabela(txt),col=t.cols.map(c=>slug(c.label)),a=col.indexOf("item"),b=col.indexOf("valor"),o={...PADRAO};if(a<0||b<0)throw Error("colunas");
+ for(const l of t.rows){const k=slug(l.c[a]?.v??""),c=l.c[b];if(!Object.hasOwn(PADRAO,k))continue;let v=String(c?.v??"").trim();
+  if(k=="whatsapp"){v=v.replace(/\D/g,"");if(/^\d{10,11}$/.test(v))v="55"+v;if(!/^55\d{10,11}$/.test(v))v=""}
+  if(k=="instagram")v=(v.match(/^(?:@|(?:https?:\/\/)?(?:www\.)?instagram\.com\/)?([\w.]+)\/?(?:\?.*)?$/)||[])[1]||"";
+  if(k=="foto-de-capa"&&!fotoUrl(v))v="";
+  if(v||k.startsWith("aviso"))o[k]=v}
+ return o}
+/* Aba Medidas: só vale se estiver completa e crescente; senão o provador fica com a tabela anterior. */
+function medir(txt){const t=tabela(txt),col=t.cols.map(c=>slug(c.label)),o={};
+ for(const l of t.rows){const v=n=>l.c[col.indexOf(n)]?.v??null,s=String(v("tamanho")??"").trim().toUpperCase();
+  if(T.includes(s))o[s]=Object.fromEntries(["busto","cintura","quadril"].map(k=>[k,[num(v(k+"-de")),num(v(k+"-ate"))]]))}
+ for(const k of["busto","cintura","quadril"])T.forEach((s,i)=>{const[a,b]=o[s][k],z=i&&o[T[i-1]][k];if(!a||!b||a>=b||z&&(a<z[0]||b<=z[1]))throw Error("medidas")});
+ return o}
+function fixos(){WA=`https://wa.me/${C.whatsapp}?text=`;const n=C.whatsapp.slice(2);
+ $("#topo").textContent=C["aviso-no-topo"];$("#topo").hidden=!C["aviso-no-topo"];$("#sobre").textContent=C["sobre-a-marca"];$("#pagto").textContent=C.pagamento;$("#leg").textContent=C["aviso-do-rodape"];$("#leg").hidden=!C["aviso-do-rodape"];
+ $("#zap").href="https://wa.me/"+C.whatsapp;$("#zap").textContent=`WhatsApp (${n.slice(0,2)}) ${n.slice(2,-4)}-${n.slice(-4)}`;
+ $("#insta").href=`https://www.instagram.com/${C.instagram}/`;$("#insta").textContent="Instagram @"+C.instagram}
+const aba=(nome,f)=>fetch(PLANILHA+encodeURIComponent(nome),{signal:AbortSignal.timeout?.(10000)}).then(r=>r.ok?r.text():Promise.reject()).then(f).catch(()=>null);
+const buscar=Promise.all([aba("Produtos",converter),aba("Configurações",configurar),aba("Medidas",medir)]);
+const igual=(a,b)=>JSON.stringify(a)==JSON.stringify(b);
+function aplicar([l,c,m]){let mudou=false;
+ if(l?.length&&!igual(l,P)){gravar("alba-catalogo",l);usar(l);mudou=true}
+ if(c&&!igual(c,C)){gravar("alba-config",c);C={...PADRAO,...c};mudou=true}
+ if(m&&!igual(m,M)){gravar("alba-medidas",m);M=m}
+ fixos();return mudou}
 addEventListener("hashchange",rota);
-(async()=>{if(Array.isArray(guardado)&&guardado.length)usar(guardado);else aplicar(await Promise.race([buscar,new Promise(r=>setTimeout(r,2500))]));
- verSacola();rota();
- if(aplicar(await buscar)&&!document.querySelector("dialog[open]")){const y=scrollY,t=tam;rota();if(atual&&location.hash.startsWith("#p-")&&achar(atual.id)&&t){tam=t;produto(achar(atual.id))}verSacola();scrollTo(0,y)}})();
+/* Redesenha com os dados novos sem fechar janelas nem perder a posição e o tamanho escolhido. */
+function redesenhar(){if(document.querySelector("dialog[open]"))return;const y=scrollY,t=tam;rota();if(atual&&location.hash.startsWith("#p-")&&achar(atual.id)&&t){tam=t;produto(achar(atual.id))}verSacola();scrollTo(0,y)}
+(async()=>{const l=ler("alba-catalogo",null);
+ if(Array.isArray(l)&&l.length)aplicar([l,ler("alba-config",null),ler("alba-medidas",null)]);else aplicar(await Promise.race([buscar,new Promise(r=>setTimeout(r,2500,[]))]));
+ if(main.innerHTML)redesenhar();else{verSacola();rota()}
+ if(aplicar(await buscar))redesenhar()})();
 </script>
 </body>
 </html>
