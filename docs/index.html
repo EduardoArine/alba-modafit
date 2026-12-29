@@ -126,6 +126,7 @@ footer{margin-top:clamp(56px,8vw,110px);background:var(--areia);padding:56px var
 .ficha .botao{width:100%;margin-bottom:10px}
 .ficha dl{margin-top:24px;border-top:1px solid var(--linha)}
 .ficha dl div{display:grid;grid-template-columns:110px 1fr;padding:12px 0;border-bottom:1px solid var(--linha)}
+.mini{display:block;font-size:13.5px;color:var(--suave);margin-top:6px}
 .ficha dt{color:var(--suave)}
 .migalha{font-size:14.5px;color:var(--suave)}
 dialog{border:0;padding:0;color:var(--tinta);background:var(--papel)}
@@ -288,7 +289,7 @@ main.innerHTML=`<section style="padding-top:26px"><p class="migalha"><a href="#l
 <p class="nota" aria-live="polite">${tam?(tem?`${tam} à pronta entrega.`:`${tam} sob consulta. A gente confirma pelo WhatsApp.`):"Tamanhos tracejados são sob consulta."}${meu&&meu==tam?" É o seu tamanho sugerido.":""}</p>
 ${tam&&!tem?`<a class="botao" href="${zap(tam)}">Consultar tamanho ${tam}</a>`:`<button class="botao" data-add>${tam?"Adicionar à sacola":"Escolha um tamanho"}</button>`}
 <a class="botao claro" href="${zap()}">Tirar dúvida no WhatsApp</a>
-<dl><div><dt>Cor</dt><dd>${p.cor||"A confirmar"}</dd></div><div><dt>Detalhes</dt><dd>${p.it.join("<br>")||"Fale com a gente para saber mais"}</dd></div><div><dt>Envio</dt><dd>Para todo o Brasil</dd></div><div><dt>Pagamento</dt><dd>${esc(C.pagamento)}</dd></div></dl></div></div></section>
+<dl><div><dt>Cor</dt><dd>${p.cor||"A confirmar"}</dd></div><div><dt>Detalhes</dt><dd>${p.it.join("<br>")||"Fale com a gente para saber mais"}</dd></div>${p.md?.length?`<div><dt>Medidas da peça</dt><dd>${p.md.join("<br>")}<span class="mini">Em centímetros. São medidas da peça, não do seu corpo.</span></dd></div>`:""}<div><dt>Envio</dt><dd>Para todo o Brasil</dd></div><div><dt>Pagamento</dt><dd>${esc(C.pagamento)}</dd></div></dl></div></div></section>
 <section><div class="cab"><h2>Combina com você</h2></div><div class="grade">${P.filter(x=>x!=p).sort((a,b)=>(b.cat==p.cat)-(a.cat==p.cat)||(b.g==p.g)-(a.g==p.g)).slice(0,4).map(cartao).join("")}</div></section>`}
 const pedido=()=>{const l=sacola.map(i=>{const p=achar(i.id),v=p.promo||p.av?R(val(p)*i.q):!p.par?"preço a combinar":`2x de ${R(p.par*i.q)} (${R(p.par*2*i.q)})`;return `• ${i.q}x ${p.nome||p.n}, tamanho ${i.t}: ${v}`});
  return WA+encodeURIComponent(`Oi, Alba! Quero fazer este pedido:\n\n${l.join("\n")}\n\nTotal das peças: ${R(sacola.reduce((s,i)=>s+val(achar(i.id))*i.q,0))}\n\nPode confirmar a disponibilidade e o frete?`.replace(/\u00a0/g," "))};
@@ -366,7 +367,7 @@ function converter(txt){const t=tabela(txt),col=t.cols.map(c=>slug(c.label)),usa
   let id=slug(v("codigo")||nome)||"peca",k=2;const b=id;while(usados.has(id))id=b+"-"+k++;usados.add(id);
   const base=BASE.find(p=>p.id==id)||{},us=String(v("foto")??"").split(/[\s;]+/).map(fotoUrl).filter(Boolean),av=num(v("preco-a-vista")),pr=num(v("preco-promocional")),g=v("grupo-de-cor")||"";
   out.push({id,n:esc(nome),nome,cat:esc(v("categoria")||"Outros"),cor:esc(v("cor")),g:slug(g),gn:esc(g),av,promo:pr&&(!av||pr<av)?pr:null,par:num(v("parcela-em-2x")),
-   tams:T.filter(x=>v(x.toLowerCase())===true),d:esc(v("descricao")),it:String(v("destaques")??"").split(";").map(esc).filter(Boolean),u:us[0]||null,us,s:base.s,c:base.c,c2:base.c2,f:base.f||"#ebe1d5"})}
+   tams:T.filter(x=>v(x.toLowerCase())===true),d:esc(v("descricao")),it:String(v("destaques")??"").split(";").map(esc).filter(Boolean),u:us[0]||null,us,md:String(v("medidas-da-peca")??"").split(";").map(esc).filter(Boolean),s:base.s,c:base.c,c2:base.c2,f:base.f||"#ebe1d5"})}
  return out}
 const ORDEM=CATS,usar=l=>{P=l;const c=[...new Set(P.map(p=>p.cat))];CATS=[...ORDEM.filter(x=>c.includes(x)),...c.filter(x=>!ORDEM.includes(x))]};
 /* Aba Configurações: coluna Item e coluna Valor. Só os avisos podem ficar vazios. */
