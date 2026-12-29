@@ -187,7 +187,7 @@ nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);pa
     <div><h3>Pagamento</h3><p id="pagto">Pix, cartão de crédito ou débito</p></div>
   </div>
   <p class="peq" id="empresa" hidden></p>
-  <p class="leg" id="leg">Protótipo para aprovação. As medidas do provador são provisórias. Os dados da empresa entram antes do lançamento.</p>
+  <p class="leg" id="leg">Protótipo para aprovação. Os dados da empresa entram antes do lançamento.</p>
 </footer>
 <dialog id="sacola" aria-label="Sacola"><div></div></dialog>
 <dialog id="provador" aria-label="Descubra seu tamanho">
@@ -233,12 +233,12 @@ let P=[
 {id:"conjunto-terroso",n:"Conjunto terroso com detalhes em bege",cat:"Conjuntos",cor:"Tom terroso com bege",g:"tons-terrosos",av:119.9,par:null,tams:["M"],c:["#5a2f2d","#e8e2d6"],f:"#ebe1d5",s:["top","short"],d:"Top e short em tom terroso, com um recorte claro que desenha o top. O cós bem alto abraça a cintura e acompanha cada movimento.",it:["Top com recorte bege", "Short de cós alto", "Logo ALBA no top e na perna"]},
 {id:"conjunto-corrida-pedal",n:"Conjunto para corrida ou pedal",cat:"Conjuntos",cor:"Preto com friso pink",g:"preto",av:119.9,par:null,tams:["G"],c:["#211e1e","#d0246d"],f:"#e6e6de",s:["top","short"],d:"Top e bermuda pretos com friso pink, feitos para quem treina na rua. A bermuda mais comprida vai bem na corrida e no pedal, com bolso lateral para o que precisa ir junto.",it:["Top de alças largas", "Bermuda de cós alto", "Bolso lateral e friso pink"]}
 ];
-/* MEDIDAS PROVISÓRIAS: trocar pela tabela real das peças. */
-let M={P:{busto:[82,89],cintura:[62,70],quadril:[90,98]},M:{busto:[89,97],cintura:[70,78],quadril:[98,106]},G:{busto:[97,105],cintura:[78,87],quadril:[106,114]}};
+/* Medidas do corpo, aproximadas. Vale a aba Medidas da planilha; esta é a reserva. */
+let M={P:{busto:[80,87],cintura:[60,68],quadril:[88,95]},M:{busto:[87,94],cintura:[68,76],quadril:[95,102]},G:{busto:[94,102],cintura:[76,85],quadril:[102,110]}};
 let CATS=["Conjuntos","Macaquinhos","Vestidos","Blusas"];
 const T=["P","M","G"];
 /* TEXTOS PADRÃO: valem quando a aba Configurações não responde ou o campo está inválido. */
-const PADRAO={"foto-de-capa":"capa.jpg","frase-principal":"Seu movimento. / Seu estilo. / Sua evolução.","texto-da-capa":"Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.","texto-do-botao":"Ver a coleção","aviso-no-topo":"Pronta entrega e envio para todo o Brasil",whatsapp:"5519971115370",instagram:"alba.modafit","sobre-a-marca":"Moda fitness feminina. Americana, SP.",entrega:"As peças saem de Americana, SP, para todo o Brasil.",pagamento:"Pix, cartão de crédito ou débito","aviso-do-rodape":"Protótipo para aprovação. As medidas do provador são provisórias. Os dados da empresa entram antes do lançamento.","aviso-das-medidas":"Tabela provisória.","nome-da-empresa":"","cnpj-ou-cpf":"",endereco:"","e-mail":"",atendimento:"","troca-de-tamanho":"Quer outro tamanho ou outra cor? Fale com a gente pelo WhatsApp antes de enviar a peça. Confirmamos se há estoque e combinamos o envio com você."};
+const PADRAO={"foto-de-capa":"capa.jpg","frase-principal":"Seu movimento. / Seu estilo. / Sua evolução.","texto-da-capa":"Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.","texto-do-botao":"Ver a coleção","aviso-no-topo":"Pronta entrega e envio para todo o Brasil",whatsapp:"5519971115370",instagram:"alba.modafit","sobre-a-marca":"Moda fitness feminina. Americana, SP.",entrega:"As peças saem de Americana, SP, para todo o Brasil.",pagamento:"Pix, cartão de crédito ou débito","aviso-do-rodape":"Protótipo para aprovação. Os dados da empresa entram antes do lançamento.","aviso-das-medidas":"Medidas aproximadas. Na dúvida, confirme com a gente pelo WhatsApp.","nome-da-empresa":"","cnpj-ou-cpf":"",endereco:"","e-mail":"",atendimento:"","troca-de-tamanho":"Quer outro tamanho ou outra cor? Fale com a gente pelo WhatsApp antes de enviar a peça. Confirmamos se há estoque e combinamos o envio com você."};
 let C={...PADRAO},WA=`https://wa.me/${C.whatsapp}?text=`;
 const D={
 halter:"M138 58C134 84 118 100 103 112L99 168Q150 179 201 168L197 112C182 100 166 84 162 58Q150 72 138 58Z",

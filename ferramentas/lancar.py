@@ -3,7 +3,7 @@ Tira o aviso de protótipo e o bloqueio de buscas e troca o endereço da prévia
 import pathlib
 docs = pathlib.Path(__file__).parent.parent / "docs"
 antigo, novo = "https://eduardoarine.github.io/alba-modafit/", "https://albamodafit.com.br/"
-aviso = "Protótipo para aprovação. As medidas do provador são provisórias. Os dados da empresa entram antes do lançamento."
+aviso = "Protótipo para aprovação. Os dados da empresa entram antes do lançamento."
 h = (docs / "index.html").read_text()
 for texto, vezes in (('<meta name="robots" content="noindex">\n', 1), (aviso, 2)):
     assert h.count(texto) == vezes, f"Esperava {vezes}x: {texto[:40]}"
