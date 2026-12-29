@@ -96,6 +96,10 @@ footer{margin-top:clamp(56px,8vw,110px);background:var(--areia);padding:56px var
 .filtros select{border:1px solid var(--linha);background:#fff;border-radius:3px;padding:10px 12px;margin-left:auto}
 .produto{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,80px);padding-top:32px}
 .produto .foto{aspect-ratio:4/5}
+.minis{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.minis button{width:72px;height:90px;padding:0;border:1px solid var(--linha);border-radius:3px;overflow:hidden;background:var(--areia)}
+.minis button[aria-pressed=true]{outline:2px solid var(--tinta);outline-offset:2px}
+.minis img{display:block;width:100%;height:100%;object-fit:cover}
 .ficha{position:sticky;top:100px;align-self:start}
 .ficha h1{font-size:clamp(30px,3.4vw,46px);margin:10px 0 16px}
 .ficha .preco{font-size:21px;margin-bottom:26px}
@@ -167,7 +171,7 @@ nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);pa
     <div><h3>Pagamento</h3><p id="pagto">Pix, cartão de crédito ou débito</p></div>
   </div>
   <p class="peq" id="empresa" hidden></p>
-  <p class="leg" id="leg">Protótipo para aprovação. Medidas, disponibilidade e regras de troca são provisórias. Os dados da empresa entram antes do lançamento.</p>
+  <p class="leg" id="leg">Protótipo para aprovação. As medidas do provador são provisórias. Os dados da empresa entram antes do lançamento.</p>
 </footer>
 <dialog id="sacola" aria-label="Sacola"><div></div></dialog>
 <dialog id="provador" aria-label="Descubra seu tamanho">
@@ -203,12 +207,12 @@ let P=[
 {id:"flare-azul-marinho",n:"Conjunto frente única com calça flare",cat:"Conjuntos",cor:"Azul-marinho",g:"azul-marinho",av:null,par:82.48,tams:["G"],c:["#1f2d50","#31426c"],f:"#e6e4e2",s:["halter","flare"],d:"Top frente única e calça flare no mesmo azul-marinho. O cós alto marca a cintura e a barra aberta alonga a silhueta. Vai do treino ao passeio só trocando o tênis.",it:["Top frente única", "Calça flare de cós alto", "Logo ALBA no top e no cós"]},
 {id:"conjunto-cereja-corrida",n:"Conjunto cereja com short de corrida",cat:"Conjuntos",cor:"Cereja",g:"cereja",av:null,par:66.5,tams:["G"],c:["#7d1a33","#241c1c"],f:"#eee3dd",s:["top","short"],c2:1,d:"Top de sustentação em cereja com short de corrida preto. O short é soltinho por fora e tem outro por dentro, na cor do top, para você correr sem se preocupar.",it:["Top de sustentação com alças largas", "Short solto com elástico na cintura", "Short interno cereja"]},
 {id:"macaquito-canelado",n:"Macaquito canelado",cat:"Macaquinhos",cor:"Marrom chocolate",g:"tons-terrosos",av:124.9,par:66.5,tams:["M"],c:["#553426","#7a5140"],f:"#ebe1d5",s:["macaquito"],d:"Peça única em marrom chocolate, com as costas como protagonistas: decote profundo e alças finas presas por uma tira. Na frente do espelho ou no treino, já é o look inteiro.",it:["Decote profundo nas costas", "Alças finas com regulagem", "Comprimento de short"]},
-{id:"conjunto-friso-preto",n:"Conjunto friso preto",cat:"Conjuntos",cor:"Preto com friso branco",g:"preto",av:null,par:66.5,tams:["M"],c:["#211e1e","#f4efe9"],f:"#e9e4de",s:["top","short"],d:"Regata de alças finas e short pretos, desenhados por frisos brancos. As linhas acompanham o corpo e dão acabamento a um básico que combina com tudo.",it:["Regata de alças finas", "Short justo", "Frisos brancos nas duas peças"]},
+{id:"conjunto-friso-preto",n:"Conjunto friso preto",cat:"Conjuntos",cor:"Preto com friso branco",g:"preto",av:124.9,par:66.5,tams:["M"],c:["#211e1e","#f4efe9"],f:"#e9e4de",s:["top","short"],d:"Regata de alças finas e short pretos, desenhados por frisos brancos. As linhas acompanham o corpo e dão acabamento a um básico que combina com tudo.",it:["Regata de alças finas", "Short justo", "Frisos brancos nas duas peças"]},
 {id:"frente-unica-cereja",n:"Conjunto fit frente única",cat:"Conjuntos",cor:"Cereja",g:"cereja",av:119.9,par:63.84,tams:["M"],c:["#7d1a33","#a03a54"],f:"#f0e6e0",s:["halter","short"],d:"Regata frente única e short em cereja, com duas listras brancas na lateral. A regata cobre até a cintura, para quem quer cor sem deixar a barriga de fora.",it:["Regata frente única", "Short justo com cós alto", "Listras brancas na lateral do short"]},
 {id:"vestido-beach-tennis",n:"Vestido para beach tennis e tênis",cat:"Vestidos",cor:"Preto com vivo branco",g:"preto",av:null,par:69.95,tams:[],c:["#211e1e","#f4efe9"],f:"#ecdcd7",s:["vestido"],d:"Vestido preto com vivo branco que contorna o busto e desce pela lateral. Leve no visual e pronto para a quadra, a areia e o depois do jogo.",it:["Alças finas brancas", "Vivo branco no busto e na lateral", "Saia levemente evasê"]},
-{id:"conjunto-confort-bege",n:"Conjunto confort",cat:"Conjuntos",cor:"Bege",g:"tons-terrosos",av:119.9,par:null,tams:["P"],c:["#c3b5a2","#a39480"],f:"#e5e5da",s:["top","short"],d:"Top e short em bege claro para os dias em que conforto vem primeiro. O cós alto e largo dá firmeza, e o short solto deixa o movimento livre.",it:["Top de alças largas", "Short solto", "Cós alto e largo"]},
+{id:"conjunto-confort-bege",n:"Conjunto confort",cat:"Conjuntos",cor:"Bege",g:"tons-terrosos",av:119.9,par:null,tams:["M"],c:["#c3b5a2","#a39480"],f:"#e5e5da",s:["top","short"],d:"Top e short em bege claro para os dias em que conforto vem primeiro. O cós alto e largo dá firmeza, e o short solto deixa o movimento livre.",it:["Top de alças largas", "Short solto", "Cós alto e largo"]},
 {id:"baby-look-uv",n:"Baby look com proteção UV",cat:"Blusas",cor:"Azul-marinho",g:"azul-marinho",av:49.9,par:null,tams:["M"],c:["#1b2136","#39415c"],f:"#eee8e1",s:["baby"],d:"De frente, uma baby look azul-marinho clássica. De costas, a surpresa: abertura transpassada. Com proteção UV para treinar ao ar livre.",it:["Proteção UV", "Costas nuas transpassadas", "Mangas curtas e barra arredondada"]},
-{id:"conjunto-friso-faixa",n:"Conjunto friso com faixa de cabelo",cat:"Conjuntos",cor:"Preto com friso branco",g:"preto",av:null,par:79.82,tams:[],c:["#211e1e","#f4efe9"],f:"#e9e4de",s:["top","legging"],d:"A linha friso na versão legging: regata de alças finas, calça comprida e faixa de cabelo para completar. Tudo em preto, com frisos brancos.",it:["Regata de alças finas", "Legging comprida", "Faixa de cabelo inclusa"]},
+{id:"conjunto-friso-faixa",n:"Conjunto friso com faixa de cabelo",cat:"Conjuntos",cor:"Preto com friso branco",g:"preto",av:159.9,par:null,tams:["G"],c:["#211e1e","#f4efe9"],f:"#e9e4de",s:["top","legging"],d:"A linha friso na versão legging: regata de alças finas, calça comprida e faixa de cabelo para completar. Tudo em preto, com frisos brancos.",it:["Regata de alças finas", "Legging comprida", "Faixa de cabelo inclusa"]},
 {id:"macaquinho-costas-cruzadas",n:"Macaquinho com costas cruzadas",cat:"Macaquinhos",cor:"Verde-sálvia",g:"verde-salvia",av:119.9,par:null,tams:["G"],c:["#8ba595","#6b8475"],f:"#e3e4d9",s:["macaquito"],d:"Macaquinho em verde-sálvia com alças finas que se cruzam nas costas abertas. O bolso lateral guarda o celular, e você sai só com o essencial.",it:["Alças cruzadas nas costas", "Bolso lateral", "Comprimento de short"]},
 {id:"conjunto-terroso",n:"Conjunto terroso com detalhes em bege",cat:"Conjuntos",cor:"Tom terroso com bege",g:"tons-terrosos",av:119.9,par:null,tams:["M"],c:["#5a2f2d","#e8e2d6"],f:"#ebe1d5",s:["top","short"],d:"Top e short em tom terroso, com um recorte claro que desenha o top. O cós bem alto abraça a cintura e acompanha cada movimento.",it:["Top com recorte bege", "Short de cós alto", "Logo ALBA no top e na perna"]},
 {id:"conjunto-corrida-pedal",n:"Conjunto para corrida ou pedal",cat:"Conjuntos",cor:"Preto com friso pink",g:"preto",av:119.9,par:null,tams:["G"],c:["#211e1e","#d0246d"],f:"#e6e6de",s:["top","short"],d:"Top e bermuda pretos com friso pink, feitos para quem treina na rua. A bermuda mais comprida vai bem na corrida e no pedal, com bolso lateral para o que precisa ir junto.",it:["Top de alças largas", "Bermuda de cós alto", "Bolso lateral e friso pink"]}
@@ -218,7 +222,7 @@ let M={P:{busto:[82,89],cintura:[62,70],quadril:[90,98]},M:{busto:[89,97],cintur
 let CATS=["Conjuntos","Macaquinhos","Vestidos","Blusas"];
 const T=["P","M","G"];
 /* TEXTOS PADRÃO: valem quando a aba Configurações não responde ou o campo está inválido. */
-const PADRAO={"foto-de-capa":"capa.jpg","frase-principal":"Seu movimento. / Seu estilo. / Sua evolução.","texto-da-capa":"Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.","texto-do-botao":"Ver a coleção","aviso-no-topo":"Pronta entrega e envio para todo o Brasil",whatsapp:"5519971115370",instagram:"alba.modafit","sobre-a-marca":"Moda fitness feminina. Americana, SP.",entrega:"As peças saem de Americana, SP, para todo o Brasil.",pagamento:"Pix, cartão de crédito ou débito","aviso-do-rodape":"Protótipo para aprovação. Medidas, disponibilidade e regras de troca são provisórias. Os dados da empresa entram antes do lançamento.","aviso-das-medidas":"Tabela provisória.","nome-da-empresa":"","cnpj-ou-cpf":"",endereco:"","e-mail":"",atendimento:"","troca-de-tamanho":"Quer outro tamanho ou outra cor? Fale com a gente pelo WhatsApp antes de enviar a peça. Confirmamos se há estoque e combinamos o envio com você."};
+const PADRAO={"foto-de-capa":"capa.jpg","frase-principal":"Seu movimento. / Seu estilo. / Sua evolução.","texto-da-capa":"Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.","texto-do-botao":"Ver a coleção","aviso-no-topo":"Pronta entrega e envio para todo o Brasil",whatsapp:"5519971115370",instagram:"alba.modafit","sobre-a-marca":"Moda fitness feminina. Americana, SP.",entrega:"As peças saem de Americana, SP, para todo o Brasil.",pagamento:"Pix, cartão de crédito ou débito","aviso-do-rodape":"Protótipo para aprovação. As medidas do provador são provisórias. Os dados da empresa entram antes do lançamento.","aviso-das-medidas":"Tabela provisória.","nome-da-empresa":"","cnpj-ou-cpf":"",endereco:"","e-mail":"",atendimento:"","troca-de-tamanho":"Quer outro tamanho ou outra cor? Fale com a gente pelo WhatsApp antes de enviar a peça. Confirmamos se há estoque e combinamos o envio com você."};
 let C={...PADRAO},WA=`https://wa.me/${C.whatsapp}?text=`;
 const D={
 halter:"M138 58C134 84 118 100 103 112L99 168Q150 179 201 168L197 112C182 100 166 84 162 58Q150 72 138 58Z",
@@ -244,7 +248,7 @@ const val=p=>p.promo??p.av??(p.par?p.par*2:0);
 const preco=p=>`<p class="preco">${p.promo?`${p.av?`<s>${R(p.av)}</s> `:""}<b>${R(p.promo)}</b>`:p.av?`<b>${R(p.av)}</b>${p.par?`<span>ou 2x de ${R(p.par)}</span>`:""}`:p.par?`<b>2x de ${R(p.par)}</b><span>${R(p.par*2)} no total</span>`:"<b>Consulte o preço</b>"}</p>`;
 const cartao=p=>`<a class="cartao" href="#p-${p.id}"><span class="foto" style="--f:${p.f}">${foto(p)}</span><h3>${p.n}</h3>${preco(p)}<p class="tam">${p.tams.length?"Pronta entrega: "+p.tams.join(", "):"Consulte os tamanhos"}</p></a>`;
 const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let sacola=ler("alba-sacola",[]),meu=ler("alba-tamanho",null),filtro={cat:"",g:"",t:""},tam=null,atual=null;
+let sacola=ler("alba-sacola",[]),meu=ler("alba-tamanho",null),filtro={cat:"",g:"",t:""},tam=null,atual=null,vista=0;
 const $=s=>document.querySelector(s),main=$("main"),achar=id=>P.find(p=>p.id==id);
 const raios=()=>{let r="";for(let i=0;i<=16;i++){const a=Math.PI*i/16,x=Math.cos(a),y=Math.sin(a);r+=`<line x1="${400-x*262}" y1="${400-y*262}" x2="${400-x*(i%2?318:360)}" y2="${400-y*(i%2?318:360)}"/>`}return `<svg class="sol" viewBox="0 0 800 400" aria-hidden="true"><path d="M160 400a240 240 0 0 1 480 0Z" fill="#d8bf9f"/><g stroke="#d8bf9f" stroke-width="3" stroke-linecap="round">${r}</g></svg>`};
 const destaque=()=>{const l=[["cereja","frente-unica-cereja"],["azul-marinho","flare-azul-marinho"],["tons-terrosos","conjunto-terroso"]].map(([g,id])=>[g,P.find(p=>p.id==id&&p.g==g)||P.find(p=>p.g==g)]).filter(x=>x[1]);
@@ -263,7 +267,7 @@ const nc=cores();
 main.innerHTML=`<section class="loja" style="padding-top:44px"><h1>${filtro.cat||nc[filtro.g]||"Toda a coleção"}</h1><div class="filtros" role="group" aria-label="Filtros"><span>Tamanho</span>${T.map(t=>`<button data-ft="${t}" aria-pressed="${filtro.t==t}">${t}</button>`).join("")}<select aria-label="Cor"><option value="">Todas as cores</option>${Object.entries(nc).map(([k,v])=>`<option value="${k}" ${filtro.g==k?"selected":""}>${v}</option>`).join("")}</select></div>${l.length?`<div class="grade">${l.map(cartao).join("")}</div>`:`<p>Nenhuma peça com esses filtros. <button class="x" data-limpa>Limpar filtros</button></p>`}</section>`;
 main.querySelector("select").onchange=e=>{filtro.g=e.target.value;loja()}}
 function produto(p){atual=p;const zap=t=>WA+encodeURIComponent(`Oi! Quero saber sobre "${p.nome||p.n}"${t?`, tamanho ${t}`:""}.`),tem=p.tams.includes(tam);
-main.innerHTML=`<section style="padding-top:26px"><p class="migalha"><a href="#loja">Coleção</a> / <a href="#cat-${slug(p.cat)}">${p.cat}</a></p><div class="produto"><div class="foto" style="--f:${p.f}">${foto(p)}</div><div class="ficha"><h1>${p.n}</h1>${preco(p)}<p class="desc">${p.d}</p>
+main.innerHTML=`<section style="padding-top:26px"><p class="migalha"><a href="#loja">Coleção</a> / <a href="#cat-${slug(p.cat)}">${p.cat}</a></p><div class="produto"><div><div class="foto" style="--f:${p.f}">${vista&&p.us?.[vista]?arte(p)+img("",p.n,p.us[vista]):foto(p)}</div>${p.us?.length>1?`<div class="minis">${p.us.map((u,i)=>`<button data-vista="${i}" aria-pressed="${vista==i}" aria-label="Foto ${i+1} de ${p.us.length}"><img src="${u}" alt="" onerror="this.parentElement.remove()"></button>`).join("")}</div>`:""}</div><div class="ficha"><h1>${p.n}</h1>${preco(p)}<p class="desc">${p.d}</p>
 <div class="linha"><span>Tamanho</span><button class="x" data-prov>Qual é o meu tamanho?</button></div>
 <div class="tams">${T.map(t=>`<button data-t="${t}" class="${p.tams.includes(t)?"":"fora"}" aria-pressed="${tam==t}" aria-label="${t}${p.tams.includes(t)?"":", sob consulta"}">${t}</button>`).join("")}</div>
 <p class="nota" aria-live="polite">${tam?(tem?`${tam} à pronta entrega.`:`${tam} sob consulta. A gente confirma pelo WhatsApp.`):"Tamanhos tracejados são sob consulta."}${meu&&meu==tam?" É o seu tamanho sugerido.":""}</p>
@@ -326,11 +330,12 @@ document.onclick=e=>{const b=e.target.closest("button,a");if(e.target.matches("d
  if(d.ft){filtro.t=filtro.t==d.ft?"":d.ft;loja()}
  if("limpa"in d){filtro={cat:"",g:"",t:""};location.hash="#loja";loja()}
  if(d.t){tam=d.t;const y=scrollY;produto(atual);scrollTo(0,y);$(`[data-t=${tam}]`).focus({preventScroll:true})}
+ if(d.vista){vista=+d.vista;const y=scrollY;produto(atual);scrollTo(0,y);$(`[data-vista="${vista}"]`)?.focus({preventScroll:true})}
  if("add"in d){if(!tam)return $(".nota").textContent="Escolha um tamanho para continuar.";const i=sacola.find(i=>i.id==atual.id&&i.t==tam);i?i.q++:sacola.push({id:atual.id,t:tam,q:1});verSacola();$("#sacola").showModal()}
  if(d.tira){sacola.splice(+d.tira,1);verSacola()}
  if(d.usar){$("#provador").close();if(location.hash.startsWith("#p-")){tam=d.usar;produto(atual)}else{filtro={cat:"",g:"",t:d.usar};location.hash=="#loja"?loja():location.hash="#loja"}}};
 function rota(ev){const[,k,v]=location.hash.match(/^#(p|cat|cor)-(.+)$/)||[],a=k=="p"?"p":k||location.hash=="#loja"?"loja":"",b=k=="p"?v:k,c=k=="cat"?CATS.find(x=>slug(x)==v):v;if(ev)document.querySelectorAll("dialog[open]").forEach(d=>d.close());
- if(a=="p"&&achar(b)){tam=null;produto(achar(b))}else if(a=="loja"){const t=filtro.t;filtro={cat:b=="cat"?c:"",g:b=="cor"?c:"",t:b?"":t};loja()}else if(Object.hasOwn(AJUDA,location.hash.slice(1)))main.innerHTML=`<section class="texto">${AJUDA[location.hash.slice(1)]()}</section>`;else inicio();
+ if(a=="p"&&achar(b)){tam=null;vista=0;produto(achar(b))}else if(a=="loja"){const t=filtro.t;filtro={cat:b=="cat"?c:"",g:b=="cor"?c:"",t:b?"":t};loja()}else if(Object.hasOwn(AJUDA,location.hash.slice(1)))main.innerHTML=`<section class="texto">${AJUDA[location.hash.slice(1)]()}</section>`;else inicio();
  $("nav").innerHTML=CATS.map(k=>`<a href="#cat-${slug(k)}" ${a=="loja"&&c==k?'aria-current="page"':""}>${k}</a>`).join("");scrollTo({top:0,behavior:"instant"})}
 /* PLANILHA: catálogo editado no Google Planilhas. As colunas são achadas pelo título. */
 const PLANILHA="https://docs.google.com/spreadsheets/d/12Eg-XdK2AmKeCf6BBIUZVTaDPo_S_wVofsXHaNLr7G8/gviz/tq?tqx=out:json&headers=1&sheet=",BASE=P;
@@ -344,9 +349,9 @@ function converter(txt){const t=tabela(txt),col=t.cols.map(c=>slug(c.label)),usa
  for(const l of t.rows){const v=n=>l.c[col.indexOf(n)]?.v??null,nome=String(v("nome")??"").trim();
   if(!nome||v("mostrar-no-site")!==true)continue;
   let id=slug(v("codigo")||nome)||"peca",k=2;const b=id;while(usados.has(id))id=b+"-"+k++;usados.add(id);
-  const base=BASE.find(p=>p.id==id)||{},av=num(v("preco-a-vista")),pr=num(v("preco-promocional")),g=v("grupo-de-cor")||"";
+  const base=BASE.find(p=>p.id==id)||{},us=String(v("foto")??"").split(/[\s;]+/).map(fotoUrl).filter(Boolean),av=num(v("preco-a-vista")),pr=num(v("preco-promocional")),g=v("grupo-de-cor")||"";
   out.push({id,n:esc(nome),nome,cat:esc(v("categoria")||"Outros"),cor:esc(v("cor")),g:slug(g),gn:esc(g),av,promo:pr&&(!av||pr<av)?pr:null,par:num(v("parcela-em-2x")),
-   tams:T.filter(x=>v(x.toLowerCase())===true),d:esc(v("descricao")),it:String(v("destaques")??"").split(";").map(esc).filter(Boolean),u:fotoUrl(v("foto")),s:base.s,c:base.c,c2:base.c2,f:base.f||"#ebe1d5"})}
+   tams:T.filter(x=>v(x.toLowerCase())===true),d:esc(v("descricao")),it:String(v("destaques")??"").split(";").map(esc).filter(Boolean),u:us[0]||null,us,s:base.s,c:base.c,c2:base.c2,f:base.f||"#ebe1d5"})}
  return out}
 const ORDEM=CATS,usar=l=>{P=l;const c=[...new Set(P.map(p=>p.cat))];CATS=[...ORDEM.filter(x=>c.includes(x)),...c.filter(x=>!ORDEM.includes(x))]};
 /* Aba Configurações: coluna Item e coluna Valor. Só os avisos podem ficar vazios. */
@@ -377,7 +382,7 @@ function aplicar([l,c,m]){let mudou=false;
  fixos();return mudou}
 addEventListener("hashchange",rota);
 /* Redesenha com os dados novos sem fechar janelas nem perder a posição e o tamanho escolhido. */
-function redesenhar(){if(document.querySelector("dialog[open]"))return;const y=scrollY,t=tam;rota();if(atual&&location.hash.startsWith("#p-")&&achar(atual.id)&&t){tam=t;produto(achar(atual.id))}verSacola();scrollTo(0,y)}
+function redesenhar(){if(document.querySelector("dialog[open]"))return;const y=scrollY,t=tam,f=vista;rota();if(atual&&location.hash.startsWith("#p-")&&achar(atual.id)&&(t||f)){tam=t;vista=f;produto(achar(atual.id))}verSacola();scrollTo(0,y)}
 (async()=>{const l=ler("alba-catalogo",null);
  if(Array.isArray(l)&&l.length)aplicar([l,ler("alba-config",null),ler("alba-medidas",null)]);else aplicar(await Promise.race([buscar,new Promise(r=>setTimeout(r,2500,[]))]));
  if(main.innerHTML)redesenhar();else{verSacola();rota()}
