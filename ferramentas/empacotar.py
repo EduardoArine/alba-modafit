@@ -1,6 +1,6 @@
-"""Gera um único HTML com fontes e fotos embutidas. Uso: python3 empacotar.py saida.html"""
+"""Gera um único HTML com fontes e fotos embutidas. Uso: python3 ferramentas/empacotar.py saida.html"""
 import base64, json, pathlib, sys
-raiz = pathlib.Path(__file__).parent
+raiz = pathlib.Path(__file__).parent.parent / "docs"
 b64 = lambda p: base64.b64encode(p.read_bytes()).decode()
 h = (raiz / "index.html").read_text()
 for f in (raiz / "fontes").glob("*.woff2"):

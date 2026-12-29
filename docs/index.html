@@ -4,12 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Alba moda fitness</title>
-<meta name="claude:search" content="Protótipo navegável de loja online de moda fitness feminina da marca Alba, para aprovação. A pessoa vê a coleção com fotos, filtra por tamanho e cor, abre cada peça, usa o provador que sugere o tamanho e monta a sacola. Visual em bege e marrom com título serifado. Também: site, e-commerce, catálogo, mockup.">
-<meta property="og:title" content="Alba, moda fitness feminina">
-<meta property="og:description" content="Prévia da loja online para aprovação.">
+<title>Alba Modafit | Moda fitness feminina</title>
+<meta name="description" content="Conjuntos, macaquinhos e vestidos fitness com pronta entrega. Escolha seu tamanho no provador e peça pelo WhatsApp. Envio para todo o Brasil.">
+<meta name="theme-color" content="#38231a">
+<link rel="canonical" href="https://eduardoarine.github.io/alba-modafit/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="logo/icone-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="logo/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Alba Modafit">
+<meta property="og:title" content="Alba Modafit | Moda fitness feminina">
+<meta property="og:description" content="Conjuntos, macaquinhos e vestidos fitness com pronta entrega. Escolha seu tamanho no provador e peça pelo WhatsApp. Envio para todo o Brasil.">
 <meta property="og:image" content="https://eduardoarine.github.io/alba-modafit/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://eduardoarine.github.io/alba-modafit/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Alba Modafit","url":"https://eduardoarine.github.io/alba-modafit/","logo":"https://eduardoarine.github.io/alba-modafit/logo/icone-512.png","sameAs":["https://www.instagram.com/alba.modafit/"]}</script>
 <style>
 @font-face{font-family:Marcellus;src:url(fontes/marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -25,7 +37,9 @@ h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.08;text-wrap:ba
 :focus-visible{outline:2px solid var(--cereja);outline-offset:3px}
 .aviso{background:var(--tinta);color:#f6eee4;text-align:center;font-size:13.5px;padding:8px 16px}
 header{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linha);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--lado)}
-.marca{font:400 28px/1 var(--titulo);letter-spacing:.3em;padding-left:.3em}
+.marca{display:block;color:#460415}
+.marca svg{display:block;height:25px;width:auto;fill:currentColor}
+footer .marca{margin-bottom:12px}
 nav{display:flex;gap:24px;font-size:15px}
 nav a{padding:6px 0;border-bottom:1px solid transparent;white-space:nowrap}
 nav a:hover,nav a[aria-current]{border-color:currentColor}
@@ -144,7 +158,6 @@ legend{font-size:14.5px;margin-bottom:6px}
 @media(max-width:900px){
 header{grid-template-columns:1fr auto;row-gap:8px;padding-bottom:0}
 nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);padding:0 var(--lado) 8px;scrollbar-width:none}
-.marca{padding-left:0}
 .capa,.produto,.prov,.faixa,.info,.rod{grid-template-columns:1fr}
 .capa .fala{padding:44px var(--lado) 36px}.capa .cena{min-height:430px}
 .grade{grid-template-columns:1fr 1fr;gap:28px 12px}
@@ -156,16 +169,18 @@ nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);pa
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><path id="logo" fill-rule="evenodd" d="M190 6C192 1 197 0 200 5L390 378C396 389 403 394 412 396L412 399L346 399C347 391 344 384 340 376L282 263C275 248 240 230 200 230C152 230 109 250 70 291C52 324 34 361 23 399L0 399Z M177 65L83 264C117 233 157 217 199 217C222 217 244 221 261 227ZM526 6L591 6C584 18 580 30 580 46L580 364C634 381 694 392 752 392C784 392 814 387 842 375L842 384C804 402 767 412 720 412C662 412 597 400 530 378C532 373 533 368 533 360L533 46C533 30 531 18 526 6ZM937 6L1112 6C1182 6 1229 38 1229 87C1229 132 1188 164 1124 173C1212 180 1269 224 1269 284C1269 354 1212 399 1127 399L937 399C942 387 945 374 945 358L945 46C945 31 942 18 937 6Z M991 38L991 368C991 383 993 390 1001 390L1117 389C1178 388 1217 346 1217 286C1217 225 1170 181 1082 181C1062 180 1046 181 1031 185C1026 188 1022 187 1021 182C1023 172 1029 167 1040 167L1080 166C1140 164 1181 136 1181 90C1181 45 1145 16 1082 16L1001 16C994 16 991 24 991 38ZM1543 6C1545 1 1550 0 1553 5L1743 378C1749 389 1756 394 1765 396L1765 399L1699 399C1700 391 1697 384 1693 376L1635 263C1628 248 1593 230 1553 230C1505 230 1462 250 1423 291C1405 324 1387 361 1376 399L1353 399Z M1530 65L1436 264C1470 233 1510 217 1552 217C1575 217 1597 221 1614 227Z"/></svg>
+<noscript><p style="padding:24px">Para ver as peças, ative o JavaScript ou fale com a gente no <a href="https://wa.me/5519971115370">WhatsApp</a>.</p></noscript>
 <p class="aviso" id="topo">Pronta entrega e envio para todo o Brasil</p>
 <header>
   <nav aria-label="Categorias"></nav>
-  <a class="marca" href="#inicio">ALBA</a>
+  <a class="marca" href="#inicio"><svg viewBox="0 0 1765 412" role="img" aria-label="ALBA"><use href="#logo"/></svg></a>
   <div class="acoes"><button data-prov>Meu tamanho</button><button data-sacola>Sacola (<span id="qtd">0</span>)</button></div>
 </header>
 <main></main>
 <footer>
   <div class="rod">
-    <div><p class="marca">ALBA</p><p id="sobre">Moda fitness feminina. Americana, SP.</p></div>
+    <div><p class="marca"><svg viewBox="0 0 1765 412" role="img" aria-label="ALBA"><use href="#logo"/></svg></p><p id="sobre">Moda fitness feminina. Americana, SP.</p></div>
     <div><h3>Atendimento</h3><a id="zap" href="https://wa.me/5519971115370">WhatsApp (19) 97111-5370</a><a id="insta" href="https://www.instagram.com/alba.modafit/">Instagram @alba.modafit</a></div>
     <div><h3>Ajuda</h3><a href="#trocas">Trocas e devoluções</a><a href="#privacidade">Privacidade</a><a href="#contato">Contato</a></div>
     <div><h3>Pagamento</h3><p id="pagto">Pix, cartão de crédito ou débito</p></div>
@@ -336,7 +351,7 @@ document.onclick=e=>{const b=e.target.closest("button,a");if(e.target.matches("d
  if(d.usar){$("#provador").close();if(location.hash.startsWith("#p-")){tam=d.usar;produto(atual)}else{filtro={cat:"",g:"",t:d.usar};location.hash=="#loja"?loja():location.hash="#loja"}}};
 function rota(ev){const[,k,v]=location.hash.match(/^#(p|cat|cor)-(.+)$/)||[],a=k=="p"?"p":k||location.hash=="#loja"?"loja":"",b=k=="p"?v:k,c=k=="cat"?CATS.find(x=>slug(x)==v):v;if(ev)document.querySelectorAll("dialog[open]").forEach(d=>d.close());
  if(a=="p"&&achar(b)){tam=null;vista=0;produto(achar(b))}else if(a=="loja"){const t=filtro.t;filtro={cat:b=="cat"?c:"",g:b=="cor"?c:"",t:b?"":t};loja()}else if(Object.hasOwn(AJUDA,location.hash.slice(1)))main.innerHTML=`<section class="texto">${AJUDA[location.hash.slice(1)]()}</section>`;else inicio();
- $("nav").innerHTML=CATS.map(k=>`<a href="#cat-${slug(k)}" ${a=="loja"&&c==k?'aria-current="page"':""}>${k}</a>`).join("");scrollTo({top:0,behavior:"instant"})}
+ $("nav").innerHTML=CATS.map(k=>`<a href="#cat-${slug(k)}" ${a=="loja"&&c==k?'aria-current="page"':""}>${k}</a>`).join("");const h1=main.querySelector("h1"),t=a||Object.hasOwn(AJUDA,location.hash.slice(1))?h1?.textContent:"";document.title=t?t+" | Alba Modafit":"Alba Modafit | Moda fitness feminina";scrollTo({top:0,behavior:"instant"})}
 /* PLANILHA: catálogo editado no Google Planilhas. As colunas são achadas pelo título. */
 const PLANILHA="https://docs.google.com/spreadsheets/d/12Eg-XdK2AmKeCf6BBIUZVTaDPo_S_wVofsXHaNLr7G8/gviz/tq?tqx=out:json&headers=1&sheet=",BASE=P;
 const esc=s=>String(s??"").trim().replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
