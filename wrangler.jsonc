@@ -1,0 +1,10 @@
+{
+  // Publica a pasta docs na Cloudflare. O domínio é ligado pelo painel, em Domains.
+  "name": "alba-modafit",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./docs",
+    "not_found_handling": "404-page"
+  }
+}
