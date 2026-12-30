@@ -146,6 +146,9 @@ dialog::backdrop{background:#38231a80}
 .campos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
 .campos label{font-size:14.5px}
 .campos input{width:100%;border:1px solid #a8937f;background:#fff;border-radius:3px;padding:11px;margin-top:4px;font-size:16px}
+.cep{margin:14px 0 16px;gap:4px}
+#nota-cep:empty{display:none}
+.num{margin-top:0}
 .campos .meio{grid-column:1/-1;font-size:14.5px;color:var(--suave)}
 fieldset{border:0;padding:0;margin-bottom:20px;display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
 legend{font-size:14.5px;margin-bottom:6px}
@@ -291,10 +294,18 @@ ${tam&&!tem?`<a class="botao" href="${zap(tam)}">Consultar tamanho ${tam}</a>`:`
 <a class="botao claro" href="${zap()}">Tirar dúvida no WhatsApp</a>
 <dl><div><dt>Cor</dt><dd>${p.cor||"A confirmar"}</dd></div><div><dt>Detalhes</dt><dd>${p.it.join("<br>")||"Fale com a gente para saber mais"}</dd></div>${p.md?.length?`<div><dt>Medidas da peça</dt><dd>${p.md.join("<br>")}<span class="mini">Em centímetros. São medidas da peça, não do seu corpo.</span></dd></div>`:""}<div><dt>Envio</dt><dd>Para todo o Brasil</dd></div><div><dt>Pagamento</dt><dd>${esc(C.pagamento)}</dd></div></dl></div></div></section>
 <section><div class="cab"><h2>Combina com você</h2></div><div class="grade">${P.filter(x=>x!=p).sort((a,b)=>(b.cat==p.cat)-(a.cat==p.cat)||(b.g==p.g)-(a.g==p.g)).slice(0,4).map(cartao).join("")}</div></section>`}
-const pedido=()=>{const l=sacola.map(i=>{const p=achar(i.id),v=p.promo||p.av?R(val(p)*i.q):!p.par?"preço a combinar":`2x de ${R(p.par*i.q)} (${R(p.par*2*i.q)})`;return `• ${i.q}x ${p.nome||p.n}, tamanho ${i.t}: ${v}`});
- return WA+encodeURIComponent(`Oi, Alba! Quero fazer este pedido:\n\n${l.join("\n")}\n\nTotal das peças: ${R(sacola.reduce((s,i)=>s+val(achar(i.id))*i.q,0))}\n\nPode confirmar a disponibilidade e o frete?`.replace(/\u00a0/g," "))};
+/* PEDIDO: o número é criado no aparelho (dia, mês e código) e só muda se as peças mudarem. O CEP não fica guardado. */
+let cep="",ped=ler("alba-pedido",null);
+const cepOk=()=>/^\d{5}-\d{3}$/.test(cep);
+function numero(){const k=JSON.stringify(sacola.map(i=>[i.id,i.t,i.q])),a=ped;if(a?.k==k&&a.n)return a.n;
+ const L="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",d=new Date(),z=x=>String(x).padStart(2,"0"),n=z(d.getDate())+z(d.getMonth()+1)+"-"+[...crypto.getRandomValues(new Uint8Array(4))].map(x=>L[x%32]).join("");
+ gravar("alba-pedido",ped={k,n});return n}
+const pedido=()=>{const l=sacola.map(i=>{const p=achar(i.id),un=p.promo||p.av?val(p):0;
+  return `*${(p.nome||p.n).replace(/\*/g,"")}*\nTamanho ${i.t}, ${i.q} ${i.q>1?"unidades":"unidade"}\n${un?(i.q>1?`${i.q} x ${R(un)} = `:"")+R(un*i.q):!p.par?"Preço a combinar":`2x de ${R(p.par*i.q)} (total ${R(p.par*2*i.q)})`}`});
+ const falta=sacola.some(i=>!val(achar(i.id)));
+ return WA+encodeURIComponent(`Oi, Alba! Quero fazer este pedido.\n\n*PEDIDO ${numero()}*\n\n${l.join("\n\n")}\n\n*Total das peças: ${R(sacola.reduce((s,i)=>s+val(achar(i.id))*i.q,0))}*${falta?"\n(sem contar as peças com preço a combinar)":""}\n${cepOk()?`*CEP para entrega: ${cep}*\n`:""}\nPode confirmar a disponibilidade e o frete?`.replace(/\u00a0/g," "))};
 function verSacola(){sacola=sacola.filter(i=>achar(i.id));$("#qtd").textContent=sacola.reduce((s,i)=>s+i.q,0);gravar("alba-sacola",sacola);
-$("#sacola>div").innerHTML=`<div class="linha"><h2>Sacola</h2><button class="x" data-fecha>Fechar</button></div>${sacola.length?`<ul>${sacola.map((i,k)=>{const p=achar(i.id);return `<li><span class="foto" style="--f:${p.f}">${foto(p)}</span><div>${p.n}<p class="tam">Tamanho ${i.t}, ${i.q} un.</p><p>${val(p)?R(val(p)*i.q):"Preço a combinar"}</p><button data-tira="${k}">Remover</button></div></li>`}).join("")}</ul><p class="total"><span>Subtotal</span><span>${R(sacola.reduce((s,i)=>s+val(achar(i.id))*i.q,0))}</span></p><a class="botao" href="${pedido()}" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><p class="peq">Você combina frete e pagamento na conversa. Nada é cobrado aqui. <a class="elo" href="#trocas">Trocas e devoluções</a></p>`:`<p>Sua sacola está vazia.</p><p style="margin-top:20px"><a class="botao" href="#loja" data-fecha>Ver a coleção</a></p>`}`}
+$("#sacola>div").innerHTML=`<div class="linha"><h2>Sacola</h2><button class="x" data-fecha>Fechar</button></div>${sacola.length?`<ul>${sacola.map((i,k)=>{const p=achar(i.id);return `<li><span class="foto" style="--f:${p.f}">${foto(p)}</span><div>${p.n}<p class="tam">Tamanho ${i.t}, ${i.q} un.</p><p>${val(p)?R(val(p)*i.q):"Preço a combinar"}</p><button data-tira="${k}">Remover</button></div></li>`}).join("")}</ul><p class="total"><span>Subtotal</span><span>${R(sacola.reduce((s,i)=>s+val(achar(i.id))*i.q,0))}</span></p><p class="peq num">Pedido ${numero()}</p><div class="campos cep"><label class="meio">CEP para calcular o frete (opcional)<input name="cep" inputmode="numeric" autocomplete="postal-code" maxlength="9" placeholder="00000-000" value="${cep}" aria-describedby="nota-cep"></label><p class="meio" id="nota-cep" role="status"></p></div><a class="botao" data-envia href="${pedido()}" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a><p class="peq">Você combina frete e pagamento na conversa. Nada é cobrado aqui. <a class="elo" href="#trocas">Trocas e devoluções</a></p>`:`<p>Sua sacola está vazia.</p><p style="margin-top:20px"><a class="botao" href="#loja" data-fecha>Ver a coleção</a></p>`}`}
 /* PÁGINAS DE AJUDA: os dados da empresa vêm da aba Configurações; campo vazio não aparece. */
 const doc=()=>{const v=C["cnpj-ou-cpf"];return v?(v.replace(/\W/g,"").length==11?"CPF ":"CNPJ ")+v:""};
 const zapCom=(m,t)=>`<a class="botao" href="${WA+encodeURIComponent(m)}" target="_blank" rel="noopener">${t}</a>`;
@@ -309,13 +320,13 @@ ${zapCom("Oi, Alba! Quero falar sobre troca ou devolução.\n\nNome:\nPeça e ta
 <p class="peq">Estas regras seguem o Código de Defesa do Consumidor e não diminuem nenhum direito seu.</p>`,
 privacidade:()=>`<h1>Privacidade</h1><p>Aqui explicamos quais dados usamos, para quê e como você pode pedir para ver, corrigir ou apagar.</p>
 <h2>Quem cuida dos seus dados</h2><p>${quem()}. Para falar sobre seus dados, use o <a class="elo" href="${WA}">WhatsApp</a>${email()?` ou o e-mail ${email()}`:""}.</p>
-<h2>O que fica só no seu aparelho</h2><p>A sacola, o tamanho sugerido e uma cópia do catálogo ficam guardados no seu navegador. Altura, peso e medidas são usados na hora para calcular o tamanho: não são guardados nem enviados para nós.</p><p>Para apagar, limpe os dados deste site no navegador.</p>
+<h2>O que fica só no seu aparelho</h2><p>A sacola, o número do pedido, o tamanho sugerido e uma cópia do catálogo ficam guardados no seu navegador. Altura, peso e medidas são usados na hora para calcular o tamanho: não são guardados nem enviados para nós.</p><p>O CEP é opcional. Ele não fica guardado no site e só vai junto na mensagem do pedido, para calcularmos o frete.</p><p>Para apagar, limpe os dados deste site no navegador.</p>
 <h2>O que recebemos quando você compra</h2><p>O pedido só chega até nós quando você envia a mensagem no WhatsApp. Na conversa, podemos pedir:</p><ul><li>nome e telefone, para atender você;</li><li>endereço, para calcular o frete e entregar;</li><li>CPF, se for preciso para a nota fiscal ou o envio;</li><li>dados do pedido e do pagamento, para confirmar a compra, trocar ou devolver.</li></ul><p>Usamos esses dados para cumprir a compra e as obrigações da lei. O site não pede nem recebe dados de cartão.</p>
 <h2>Com quem compartilhamos</h2><p>Só com quem participa da compra: a empresa de entrega, o meio de pagamento e órgãos públicos, quando a lei exigir. Não vendemos seus dados.</p>
 <h2>Serviços que o site usa</h2><p>O catálogo e algumas fotos são carregados do Google, e as páginas ficam em um serviço de hospedagem. Como em qualquer site, eles recebem dados técnicos da visita, como o endereço IP e o tipo de navegador. O WhatsApp e o Instagram seguem as próprias políticas de privacidade.</p><p>Não usamos anúncios personalizados nem ferramentas que acompanham sua navegação.</p>
 <h2>Por quanto tempo guardamos</h2><p>Pelo tempo necessário para atender você, entregar o pedido, cuidar de trocas e cumprir prazos legais.</p>
 <h2>Seus direitos</h2><p>Você pode pedir para confirmar se temos dados seus, ver uma cópia, corrigir, saber com quem foram compartilhados ou apagar o que a lei não nos obriga a guardar. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
-${zapCom("Oi, Alba! Quero falar sobre os meus dados pessoais.","Falar sobre meus dados")}<p class="peq">Atualizada em 28 de dezembro de 2026.</p>`,
+${zapCom("Oi, Alba! Quero falar sobre os meus dados pessoais.","Falar sobre meus dados")}<p class="peq">Atualizada em 30 de dezembro de 2026.</p>`,
 contato:()=>{const l=[["WhatsApp",`<a class="elo" href="${WA}">${esc($("#zap").textContent.replace("WhatsApp ",""))}</a>`],["Instagram",`<a class="elo" href="https://www.instagram.com/${C.instagram}/">@${C.instagram}</a>`],["E-mail",email()],["Horário de atendimento",esc(C.atendimento)],["Empresa",C["nome-da-empresa"]||doc()?quem():""],["Endereço",esc(C.endereco)]].filter(x=>x[1]);
 return `<h1>Contato</h1><p>Dúvidas sobre tecido, caimento, tamanho ou pedido? O WhatsApp é o caminho mais rápido.</p>${zapCom("Oi, Alba! Tenho uma dúvida.","Falar no WhatsApp")}<h2>Nossos canais</h2><dl>${l.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl><p>Precisa trocar ou devolver? Veja <a class="elo" href="#trocas">como funciona</a>.</p>`}};
 /* PROVADOR DE TAMANHO */
@@ -339,8 +350,10 @@ $("#provador form").onsubmit=e=>{e.preventDefault();const f=e.target,d=Object.fr
  else if(!tm&&!(d.alt&&d.peso))r={erro:"Preencha altura e peso, ou pelo menos uma medida."};
  else r=sugerir({...d,alt:+d.alt,peso:+d.peso});
  if(r.t){meu=r.t;gravar("alba-tamanho",meu)}resultado(r);if(innerWidth<900)$(".res").scrollIntoView({block:"nearest"})};
+document.addEventListener("input",e=>{if(e.target.name!="cep")return;const n=e.target.value.replace(/\D/g,"").slice(0,8);e.target.value=cep=n.length>5?n.slice(0,5)+"-"+n.slice(5):n;$("#nota-cep").textContent="";$("[data-envia]").href=pedido()});
 document.onclick=e=>{const b=e.target.closest("button,a");if(e.target.matches("dialog"))return e.target.close();if(!b)return;const d=b.dataset;
  if("prov"in d){resultado();$("#provador").showModal()}
+ if("envia"in d){const x=$("#sacola [name=cep]");if(cep&&!cepOk()){e.preventDefault();$("#nota-cep").textContent="O CEP tem 8 números. Confira ou deixe em branco.";x.focus();return}b.href=pedido()}
  if("sacola"in d){verSacola();$("#sacola").showModal()}
  if("fecha"in d)b.closest("dialog").close();
  if(d.ft){filtro.t=filtro.t==d.ft?"":d.ft;loja()}
