@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://albamodafit.com.br/sitemap.xml

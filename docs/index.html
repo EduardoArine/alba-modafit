@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Alba Modafit | Moda fitness feminina</title>
-<meta name="description" content="Conjuntos, macaquinhos e vestidos fitness com pronta entrega. Escolha seu tamanho no provador e peça pelo WhatsApp. Envio para todo o Brasil.">
+<meta name="description" content="Conjuntos, macaquinhos e blusas fitness com pronta entrega. Escolha seu tamanho no provador e peça pelo WhatsApp. Envio para todo o Brasil.">
 <meta name="theme-color" content="#38231a">
-<link rel="canonical" href="https://eduardoarine.github.io/alba-modafit/">
+<link rel="canonical" href="https://albamodafit.com.br/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="logo/icone-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="logo/icone-180.png">
@@ -15,13 +14,13 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Alba Modafit">
 <meta property="og:title" content="Alba Modafit | Moda fitness feminina">
-<meta property="og:description" content="Conjuntos, macaquinhos e vestidos fitness com pronta entrega. Escolha seu tamanho no provador e peça pelo WhatsApp. Envio para todo o Brasil.">
-<meta property="og:image" content="https://eduardoarine.github.io/alba-modafit/previa.jpg">
+<meta property="og:description" content="Conjuntos, macaquinhos e blusas fitness com pronta entrega. Escolha seu tamanho no provador e peça pelo WhatsApp. Envio para todo o Brasil.">
+<meta property="og:image" content="https://albamodafit.com.br/previa.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://eduardoarine.github.io/alba-modafit/">
+<meta property="og:url" content="https://albamodafit.com.br/">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Alba Modafit","url":"https://eduardoarine.github.io/alba-modafit/","logo":"https://eduardoarine.github.io/alba-modafit/logo/icone-512.png","sameAs":["https://www.instagram.com/alba.modafit/"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Alba Modafit","url":"https://albamodafit.com.br/","logo":"https://albamodafit.com.br/logo/icone-512.png","sameAs":["https://www.instagram.com/alba.modafit/"]}</script>
 <style>
 @font-face{font-family:Marcellus;src:url(fontes/marcellus.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Figtree;src:url(fontes/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
@@ -62,6 +61,7 @@ section{padding:clamp(48px,7vw,96px) var(--lado) 0}
 .cab h2,.loja h1{font-size:clamp(28px,3.4vw,44px)}
 .cab a,.elo{border-bottom:1px solid currentColor;padding:0 0 2px;white-space:nowrap}
 .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:36px 18px}
+@media(min-width:901px){.grade:has(>:nth-child(6):last-child){grid-template-columns:repeat(3,1fr)}}
 .cartao{display:flex;flex-direction:column}
 .foto{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--f,var(--areia))}
 .foto svg,.foto img{position:absolute;inset:0;width:100%;height:100%}
@@ -190,7 +190,7 @@ nav{grid-row:2;grid-column:1/-1;overflow-x:auto;margin:0 calc(var(--lado)*-1);pa
     <div><h3>Pagamento</h3><p id="pagto">Pix, cartão de crédito ou débito</p></div>
   </div>
   <p class="peq" id="empresa" hidden></p>
-  <p class="leg" id="leg">Protótipo para aprovação. Os dados da empresa entram antes do lançamento.</p>
+  <p class="leg" id="leg"></p>
 </footer>
 <dialog id="sacola" aria-label="Sacola"><div></div></dialog>
 <dialog id="provador" aria-label="Descubra seu tamanho">
@@ -230,7 +230,7 @@ let P=[
 {id:"frente-unica-cereja",n:"Conjunto fit frente única",cat:"Conjuntos",cor:"Cereja",g:"cereja",av:119.9,par:63.84,tams:["M"],c:["#7d1a33","#a03a54"],f:"#f0e6e0",s:["halter","short"],d:"Regata frente única e short em cereja, com duas listras brancas na lateral. A regata cobre até a cintura, para quem quer cor sem deixar a barriga de fora.",it:["Regata frente única", "Short justo com cós alto", "Listras brancas na lateral do short"]},
 {id:"vestido-beach-tennis",n:"Vestido para beach tennis e tênis",cat:"Vestidos",cor:"Preto com vivo branco",g:"preto",av:null,par:69.95,tams:[],c:["#211e1e","#f4efe9"],f:"#ecdcd7",s:["vestido"],d:"Vestido preto com vivo branco que contorna o busto e desce pela lateral. Leve no visual e pronto para a quadra, a areia e o depois do jogo.",it:["Alças finas brancas", "Vivo branco no busto e na lateral", "Saia levemente evasê"]},
 {id:"conjunto-confort-bege",n:"Conjunto confort",cat:"Conjuntos",cor:"Bege",g:"tons-terrosos",av:119.9,par:null,tams:["M"],c:["#c3b5a2","#a39480"],f:"#e5e5da",s:["top","short"],d:"Top e short em bege claro para os dias em que conforto vem primeiro. O cós alto e largo dá firmeza, e o short solto deixa o movimento livre.",it:["Top de alças largas", "Short solto", "Cós alto e largo"]},
-{id:"baby-look-uv",n:"Baby look com proteção UV",cat:"Blusas",cor:"Azul-marinho",g:"azul-marinho",av:49.9,par:null,tams:["M"],c:["#1b2136","#39415c"],f:"#eee8e1",s:["baby"],d:"De frente, uma baby look azul-marinho clássica. De costas, a surpresa: abertura transpassada. Com proteção UV para treinar ao ar livre.",it:["Proteção UV", "Costas nuas transpassadas", "Mangas curtas e barra arredondada"]},
+{id:"baby-look-transpassada",n:"Baby look transpassada",cat:"Blusas",cor:"Azul-marinho",g:"azul-marinho",av:49.9,par:null,tams:["M"],c:["#1b2136","#39415c"],f:"#eee8e1",s:["baby"],d:"De frente, uma baby look azul-marinho clássica. De costas, a surpresa: abertura transpassada. Vai bem com legging, short ou calça.",it:["Costas transpassadas", "Mangas curtas", "Barra arredondada"]},
 {id:"conjunto-friso-faixa",n:"Conjunto friso com faixa de cabelo",cat:"Conjuntos",cor:"Preto com friso branco",g:"preto",av:159.9,par:null,tams:["G"],c:["#211e1e","#f4efe9"],f:"#e9e4de",s:["top","legging"],d:"A linha friso na versão legging: regata de alças finas, calça comprida e faixa de cabelo para completar. Tudo em preto, com frisos brancos.",it:["Regata de alças finas", "Legging comprida", "Faixa de cabelo inclusa"]},
 {id:"macaquinho-costas-cruzadas",n:"Macaquinho com costas cruzadas",cat:"Macaquinhos",cor:"Verde-sálvia",g:"verde-salvia",av:119.9,par:null,tams:["G"],c:["#8ba595","#6b8475"],f:"#e3e4d9",s:["macaquito"],d:"Macaquinho em verde-sálvia com alças finas que se cruzam nas costas abertas. O bolso lateral guarda o celular, e você sai só com o essencial.",it:["Alças cruzadas nas costas", "Bolso lateral", "Comprimento de short"]},
 {id:"conjunto-terroso",n:"Conjunto terroso com detalhes em bege",cat:"Conjuntos",cor:"Tom terroso com bege",g:"tons-terrosos",av:119.9,par:null,tams:["M"],c:["#5a2f2d","#e8e2d6"],f:"#ebe1d5",s:["top","short"],d:"Top e short em tom terroso, com um recorte claro que desenha o top. O cós bem alto abraça a cintura e acompanha cada movimento.",it:["Top com recorte bege", "Short de cós alto", "Logo ALBA no top e na perna"]},
@@ -241,7 +241,7 @@ let M={P:{busto:[80,87],cintura:[60,68],quadril:[88,95]},M:{busto:[87,94],cintur
 let CATS=["Conjuntos","Macaquinhos","Vestidos","Blusas"];
 const T=["P","M","G"];
 /* TEXTOS PADRÃO: valem quando a aba Configurações não responde ou o campo está inválido. */
-const PADRAO={"foto-de-capa":"capa.jpg","frase-principal":"Seu movimento. / Seu estilo. / Sua evolução.","texto-da-capa":"Conjuntos, macaquinhos e vestidos com conforto, caimento e zero transparência.","texto-do-botao":"Ver a coleção","aviso-no-topo":"Pronta entrega e envio para todo o Brasil",whatsapp:"5519971115370",instagram:"alba.modafit","sobre-a-marca":"Moda fitness feminina. Americana, SP.",entrega:"As peças saem de Americana, SP, para todo o Brasil.",pagamento:"Pix, cartão de crédito ou débito","aviso-do-rodape":"Protótipo para aprovação. Os dados da empresa entram antes do lançamento.","aviso-das-medidas":"Medidas aproximadas. Na dúvida, confirme com a gente pelo WhatsApp.","nome-da-empresa":"","cnpj-ou-cpf":"",endereco:"","e-mail":"",atendimento:"","troca-de-tamanho":"Quer outro tamanho ou outra cor? Fale com a gente pelo WhatsApp antes de enviar a peça. Confirmamos se há estoque e combinamos o envio com você."};
+const PADRAO={"foto-de-capa":"capa.jpg","frase-principal":"Seu movimento. / Seu estilo. / Sua evolução.","texto-da-capa":"Conjuntos, macaquinhos e blusas com conforto, caimento e zero transparência.","texto-do-botao":"Ver a coleção","aviso-no-topo":"Pronta entrega e envio para todo o Brasil",whatsapp:"5519971115370",instagram:"alba.modafit","sobre-a-marca":"Moda fitness feminina. Americana, SP.",entrega:"As peças saem de Americana, SP, para todo o Brasil.",pagamento:"Pix, cartão de crédito ou débito","aviso-do-rodape":"","aviso-das-medidas":"Medidas aproximadas. Na dúvida, confirme com a gente pelo WhatsApp.","nome-da-empresa":"","cnpj-ou-cpf":"",endereco:"","e-mail":"",atendimento:"","troca-de-tamanho":"Quer outro tamanho ou outra cor? Fale com a gente pelo WhatsApp antes de enviar a peça. Confirmamos se há estoque e combinamos o envio com você."};
 let C={...PADRAO},WA=`https://wa.me/${C.whatsapp}?text=`;
 const D={
 halter:"M138 58C134 84 118 100 103 112L99 168Q150 179 201 168L197 112C182 100 166 84 162 58Q150 72 138 58Z",
@@ -412,7 +412,9 @@ function aplicar([l,c,m]){let mudou=false;
 addEventListener("hashchange",rota);
 /* Redesenha com os dados novos sem fechar janelas nem perder a posição e o tamanho escolhido. */
 function redesenhar(){if(document.querySelector("dialog[open]"))return;const y=scrollY,t=tam,f=vista;rota();if(atual&&location.hash.startsWith("#p-")&&achar(atual.id)&&(t||f)){tam=t;vista=f;produto(achar(atual.id))}verSacola();scrollTo(0,y)}
-(async()=>{const l=ler("alba-catalogo",null);
+/* Reserva, para quando a planilha não responde: sem as peças que estavam indisponíveis no lançamento. */
+const FORA=["flare-azul-marinho","conjunto-cereja-corrida","frente-unica-cereja","vestido-beach-tennis","conjunto-terroso","conjunto-corrida-pedal"];
+(async()=>{usar(BASE.filter(p=>!FORA.includes(p.id)));const l=ler("alba-catalogo",null);
  if(Array.isArray(l)&&l.length)aplicar([l,ler("alba-config",null),ler("alba-medidas",null)]);else aplicar(await Promise.race([buscar,new Promise(r=>setTimeout(r,2500,[]))]));
  if(main.innerHTML)redesenhar();else{verSacola();rota()}
  if(aplicar(await buscar))redesenhar()})();

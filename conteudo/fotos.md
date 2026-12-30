@@ -12,7 +12,7 @@ Salve cada foto nesta pasta com o nome exato abaixo. Ela substitui a ilustraçã
 | frente-unica-cereja.jpg | https://www.instagram.com/p/DfcKIU8hys-/ |
 | vestido-beach-tennis.jpg | https://www.instagram.com/p/DfPXPYglu-3/ |
 | conjunto-confort-bege.jpg | https://www.instagram.com/p/DezIzhzFkJb/ |
-| baby-look-uv.jpg | https://www.instagram.com/p/Dfeweb3Fh1I/ |
+| baby-look-transpassada.jpg | https://www.instagram.com/p/Dfeweb3Fh1I/ |
 | conjunto-friso-faixa.jpg | https://www.instagram.com/p/DfUkCMFBfcD/ |
 | macaquinho-costas-cruzadas.jpg | https://www.instagram.com/p/DepelasloCX/ |
 | conjunto-terroso.jpg | https://www.instagram.com/p/DeZG1SLlsIx/ |

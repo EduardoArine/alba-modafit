@@ -114,21 +114,21 @@ Top e short em bege claro para os dias em que conforto vem primeiro. O cós alto
 
 **Tags:** conjunto, confort, bege, short solto
 
-## 8. Baby look com proteção UV azul-marinho
+## 8. Baby look transpassada azul-marinho
 
-![Baby look com proteção UV azul-marinho](../docs/fotos/baby-look-uv.jpg)
+![Baby look transpassada azul-marinho](../docs/fotos/baby-look-transpassada.jpg)
 
-De frente, uma baby look azul-marinho clássica. De costas, a surpresa: abertura transpassada. Com proteção UV para treinar ao ar livre.
+De frente, uma baby look azul-marinho clássica. De costas, a surpresa: abertura transpassada. Vai bem com legging, short ou calça.
 
-- Proteção UV
-- Costas nuas transpassadas
-- Mangas curtas e barra arredondada
+- Costas transpassadas
+- Mangas curtas
+- Barra arredondada
 
-**Título para o Google:** Baby Look com Proteção UV Azul-marinho | Alba
+**Título para o Google:** Baby Look Transpassada Azul-marinho | Alba
 
-**Descrição para o Google:** Baby look azul-marinho com proteção UV e costas nuas transpassadas. Pronta entrega e envio para todo o Brasil.
+**Descrição para o Google:** Baby look azul-marinho com costas transpassadas. Pronta entrega e envio para todo o Brasil.
 
-**Tags:** baby look, blusa, proteção UV, azul-marinho
+**Tags:** baby look, blusa, azul-marinho
 
 ## 9. Conjunto friso com faixa de cabelo
 
