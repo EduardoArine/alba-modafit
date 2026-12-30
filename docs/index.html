@@ -257,7 +257,7 @@ const arte=p=>{if(!p.s)return `<svg viewBox="0 0 300 400" aria-hidden="true"><te
 const slug=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const src=id=>window.FOTOS?window.FOTOS[id]:`fotos/${id}.jpg`;
 const FOCO={"conjunto-friso-preto":"50% 75%","macaquito-canelado":"60% 70%","conjunto-terroso":"50% 60%","flare-azul-marinho":"50% 60%","conjunto-friso-faixa":"50% 60%",capa:"50% 22%"};
-const img=(id,alt,u=src(id))=>u?`<img src="${u}" alt="${alt}" style="object-position:${FOCO[id]||"50% 50%"}" onerror="this.remove()">`:"";
+const img=(id,alt,u=src(id))=>u?`<img src="${u}" alt="${alt}" style="object-position:${FOCO[id]||"50% 50%"}" data-r="${id&&u!=src(id)?src(id)||"":""}" onerror="const r=this.dataset.r;if(r){this.dataset.r='';this.src=r}else this.remove()">`:"";
 const foto=p=>arte(p)+img(p.id,p.n,p.u||src(p.id));
 const R=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const val=p=>p.promo??p.av??(p.par?p.par*2:0);
